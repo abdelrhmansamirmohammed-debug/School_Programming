@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أهلا بيك في THEBESTWORLD — قانون مور وطاقة الخوادم | الصف الثاني الثانوي نظام بكالوريا</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #07030d;
+      --bg-surface: rgba(19, 8, 36, 0.88);
+      --bg-surface-strong: rgba(27, 11, 51, 0.96);
+      --border-violet: rgba(168, 85, 247, 0.36);
+      --border-violet-bright: rgba(216, 180, 254, 0.72);
+      --accent-crimson: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: #f5efff;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(126, 34, 206, 0.36), transparent 46%),
+        radial-gradient(circle at 12% 28%, rgba(88, 28, 135, 0.26), transparent 42%),
+        radial-gradient(circle at 88% 35%, rgba(147, 51, 234, 0.22), transparent 44%),
+        radial-gradient(circle at 75% 88%, rgba(220, 38, 38, 0.08), transparent 45%),
+        linear-gradient(180deg, #090412 0%, #06030b 55%, #040208 100%);
+    }
+
+    body[dir="ltr"] {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    .mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Horror vignette, scanlines & floating embers */
+    .horror-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle at center, transparent 46%, rgba(0, 0, 0, 0.78) 100%);
+    }
+
+    .horror-scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.04;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(216, 180, 254, 0.4) 0px,
+        rgba(216, 180, 254, 0.4) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    }
+
+    @keyframes emberFloat {
+      0% {
+        transform: translateY(100vh) translateX(0) scale(0.6);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.65;
+      }
+      80% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-15vh) translateX(24px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .ember-dot {
+      position: fixed;
+      bottom: -16px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      animation: emberFloat linear infinite;
+    }
+
+    @keyframes neonPulse {
+      0%, 100% {
+        box-shadow: 0 0 22px rgba(139, 92, 246, 0.22), inset 0 0 14px rgba(88, 28, 135, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 36px rgba(192, 132, 252, 0.42), inset 0 0 20px rgba(126, 34, 206, 0.34);
+      }
+    }
+
+    @keyframes textFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 14px rgba(192, 132, 252, 0.65), 0 0 32px rgba(126, 34, 206, 0.45);
+      }
+      20%, 24%, 55% {
+        opacity: 0.72;
+      }
+    }
+
+    @keyframes subtleGlitch {
+      0%, 93%, 100% {
+        transform: translate(0, 0);
+      }
+      94% {
+        transform: translate(-2px, 1px);
+      }
+      96% {
+        transform: translate(2px, -1px);
+      }
+      98% {
+        transform: translate(-1px, 0);
+      }
+    }
+
+    .neon-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-violet);
+      backdrop-filter: blur(14px);
+      animation: neonPulse 5s ease-in-out infinite;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .neon-card:hover {
+      border-color: var(--border-violet-bright);
+      background: var(--bg-surface-strong);
+      box-shadow: 0 12px 32px -10px rgba(147, 51, 234, 0.5), 0 0 0 1px rgba(220, 38, 38, 0.14);
+    }
+
+    .horror-title {
+      animation: textFlicker 6s infinite, subtleGlitch 8s infinite;
+    }
+
+    .ghost-link {
+      transition: transform 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .ghost-link:hover {
+      transform: translateY(-1px);
+      text-shadow: -2px 0 rgba(220, 38, 38, 0.55), 2px 0 rgba(192, 132, 252, 0.8);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08040f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4c1d95;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7e22ce;
+    }
+
+    /* Splash overlay */
+    #splash-screen {
+      transition: opacity 0.55s ease, visibility 0.55s ease, transform 0.55s ease;
+    }
+    #splash-screen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    /* Toast */
+    #toast-banner {
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        background-image: none !important;
+      }
+      .horror-vignette,
+      .horror-scanlines,
+      .ember-dot,
+      #splash-screen,
+      .no-print {
+        display: none !important;
+      }
+      .neon-card {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        animation: none !important;
+      }
+      .text-white,
+      .text-purple-100,
+      .text-purple-200,
+      .text-purple-300,
+      .text-purple-400,
+      .text-fuchsia-200,
+      .text-fuchsia-300,
+      .text-fuchsia-400 {
+        color: #111827 !important;
+      }
+      table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+      }
+      th, td {
+        border: 1px solid #475569 !important;
+        color: #111827 !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative selection:bg-fuchsia-700 selection:text-white">
+  <!-- Horror Atmosphere Layers -->
+  <div class="horror-vignette"></div>
+  <div class="horror-scanlines"></div>
+  <div class="ember-dot w-1.5 h-1.5 bg-purple-400" style="left: 12%; animation-duration: 9s; animation-delay: 0s;"></div>
+  <div class="ember-dot w-2 h-2 bg-fuchsia-500" style="left: 28%; animation-duration: 11s; animation-delay: 2s;"></div>
+  <div class="ember-dot w-1.5 h-1.5 bg-purple-300" style="left: 48%; animation-duration: 8.5s; animation-delay: 4s;"></div>
+  <div class="ember-dot w-2 h-2 bg-red-500/80" style="left: 68%; animation-duration: 12s; animation-delay: 1.5s;"></div>
+  <div class="ember-dot w-1.5 h-1.5 bg-fuchsia-400" style="left: 84%; animation-duration: 10s; animation-delay: 3.5s;"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[110] opacity-0 pointer-events-none translate-y-3 px-5 py-3 rounded-2xl bg-[#1a0933]/95 border border-fuchsia-400/70 text-purple-100 text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2.5 max-w-[92vw]">
+    <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400 animate-ping"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- WELCOME SPLASH OVERLAY -->
+  <div id="splash-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#05020b]/95 backdrop-blur-xl">
+    <div class="max-w-2xl w-full rounded-3xl p-6 sm:p-9 text-center neon-card border-fuchsia-500/50">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/85 border border-fuchsia-400/40 text-fuchsia-200 text-xs sm:text-sm font-extrabold mb-4">
+        <span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-pulse"></span>
+        <span id="splash-group-pill">مجموعة THEBEST • عالم TheBest</span>
+        <span>•</span>
+        <span id="splash-subject-pill">الصف الثاني الثانوي نظام بكالوريا — البرمجة والذكاء الاصطناعي</span>
+      </div>
+
+      <h1 id="splash-hero-title" class="text-3xl sm:text-5xl md:text-6xl font-black text-white horror-title tracking-tight mb-3">
+        أهلا بيك في THEBESTWORLD
+      </h1>
+
+      <p id="splash-research-title" class="text-purple-200 text-sm sm:text-lg font-bold max-w-xl mx-auto mb-5 leading-relaxed">
+        قانون مور وطاقة الخوادم: بين كفاءة المعالجات والطلب المتزايد على الحوسبة
+      </p>
+
+      <div class="rounded-2xl bg-black/60 border border-purple-500/35 p-4 mb-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
+        <span id="splash-leader-tag" class="text-xs font-extrabold px-3 py-1 rounded-lg bg-purple-900/70 text-fuchsia-200 border border-fuchsia-400/30">
+          ليدر المجموعة ومصمم الموقع
+        </span>
+        <span class="text-base sm:text-xl font-black text-white">عبد الرحمن سمير محمد</span>
+        <span class="mono-tech text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-black border border-fuchsia-400/50 text-fuchsia-300">
+          ELDASHASH
+        </span>
+      </div>
+
+      <div class="max-w-md mx-auto mb-6">
+        <label for="splash-visitor-name" id="splash-visitor-label" class="block text-xs sm:text-sm text-purple-300 font-bold mb-2">
+          سجّل اسمك قبل الدخول (اختياري — لمعرفة من دخل الموقع):
+        </label>
+        <input
+          id="splash-visitor-name"
+          type="text"
+          placeholder="مثال: زائر / طالب / معلم..."
+          class="w-full px-4 py-2.5 rounded-xl bg-[#0b0416] border border-purple-500/40 text-white placeholder-purple-400/50 text-sm text-center focus:outline-none focus:border-fuchsia-400"
+        />
+      </div>
+
+      <button
+        id="enter-world-btn"
+        type="button"
+        class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-purple-700 via-fuchsia-700 to-purple-800 hover:from-purple-600 hover:to-fuchsia-600 text-white font-black text-base sm:text-lg border border-fuchsia-300/40 shadow-lg shadow-purple-950/80 transition transform hover:scale-[1.02] cursor-pointer"
+      >
+        <span id="enter-world-btn-text">دخول عالم TheBest</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7">
+
+    <!-- TOP UTILITY BAR: Language Switcher + Visitor Counter + Sound + PDF -->
+    <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
+      <!-- 4-Language Switcher -->
+      <div class="flex items-center bg-[#120724]/90 border border-purple-500/35 rounded-2xl p-1 gap-1" role="group" aria-label="Language Selector">
+        <button type="button" data-lang="ar" class="lang-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-purple-700 text-white">العربية</button>
+        <button type="button" data-lang="en" class="lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-purple-300 hover:text-white">English</button>
+        <button type="button" data-lang="fr" class="lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-purple-300 hover:text-white">Français</button>
+        <button type="button" data-lang="de" class="lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-purple-300 hover:text-white">Deutsch</button>
+      </div>
+
+      <!-- Right Utility Controls: Visitor Count Pill + Audio Toggle + Print PDF -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="jump-visitors-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-2xl bg-[#140827]/90 hover:bg-purple-900/70 border border-purple-500/40 text-purple-100 text-xs sm:text-sm font-extrabold flex items-center gap-2 transition cursor-pointer"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="top-visitor-label">الزوار:</span>
+          <span id="top-visitor-count" class="mono-tech text-fuchsia-300 font-black">147</span>
+        </button>
+
+        <button
+          id="toggle-horror-audio-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-2xl bg-[#140827]/90 hover:bg-purple-900/70 border border-purple-500/40 text-purple-100 text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-fuchsia-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+          </svg>
+          <span id="audio-status-text">صوت الرعب: مغلق</span>
+        </button>
+
+        <button
+          id="print-pdf-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-2xl bg-gradient-to-r from-purple-700 to-fuchsia-700 hover:from-purple-600 hover:to-fuchsia-600 border border-fuchsia-300/40 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          <span id="print-pdf-text">طباعة PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN CENTRAL SHELL (MATCHING REFERENCE SCREENSHOT STRUCTURE) -->
+    <section class="neon-card rounded-[28px] p-4 sm:p-7 md:p-8 space-y-5">
+
+      <!-- HERO HEADER BLOCK -->
+      <div class="text-center space-y-2 pb-2">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1 rounded-full bg-purple-950/80 border border-purple-400/35 text-purple-200 text-xs font-extrabold">
+          <span id="hero-track-badge">الصف الثاني الثانوي نظام بكالوريا — مادة البرمجة والذكاء الاصطناعي</span>
+          <span>•</span>
+          <span class="mono-tech text-fuchsia-300">THEBEST</span>
+        </div>
+
+        <h1 id="main-welcome-heading" class="text-3xl sm:text-5xl md:text-6xl font-black text-white horror-title tracking-tight leading-tight">
+          أهلا بيك في THEBESTWORLD
+        </h1>
+
+        <p id="main-research-subtitle" class="text-sm sm:text-lg font-extrabold text-purple-100/95 max-w-4xl mx-auto leading-snug">
+          قانون مور وطاقة الخوادم: بين كفاءة المعالجات والطلب المتزايد على الحوسبة
+        </p>
+
+        <p id="main-platform-desc" class="text-xs sm:text-sm text-purple-300/80 max-w-3xl mx-auto">
+          منصة بحثية تفاعلية من 6 صفحات تضم محاور الطلاب الخمسة وصفحة المصادر والمراجع، ضمن أجواء بنفسجية وسوداء مرعبة فاخرة.
+        </p>
+      </div>
+
+      <!-- LEADER & DESIGNER BANNER CARD ("ليدر المجموعة ومصمم الموقع: عبد الرحمن سمير محمد" + ELDASHASH + Email) -->
+      <div class="rounded-2xl bg-[#16092c]/95 border border-purple-400/40 p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <!-- Email Badge Pill (Left in RTL / Right in LTR) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            id="direct-mailto-link"
+            href="mailto:abdelrhmansamirmohammed@gmail.com?subject=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%A7%D9%84%D8%AF%D8%B4%D8%A7%D8%B4%20-%20THEBESTWORLD"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-800/90 to-fuchsia-900/80 hover:from-purple-700 hover:to-fuchsia-800 border border-fuchsia-300/40 text-purple-100 text-xs sm:text-sm font-bold flex items-center gap-2 transition break-all"
+          >
+            <svg class="w-4 h-4 text-fuchsia-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span class="mono-tech">abdelrhmansamirmohammed@gmail.com</span>
+          </a>
+
+          <button
+            id="copy-leader-email-btn"
+            type="button"
+            class="no-print px-3 py-2.5 rounded-xl bg-black/60 hover:bg-purple-950 border border-purple-500/35 text-purple-200 text-xs font-extrabold transition cursor-pointer"
+          >
+            نسخ البريد
+          </button>
+        </div>
+
+        <!-- Leader Name + ELDASHASH Badge + Crown Icon -->
+        <div class="flex items-center justify-between md:justify-end gap-3.5">
+          <div class="text-start md:text-end">
+            <div id="leader-role-caption" class="text-[11px] sm:text-xs font-bold text-fuchsia-300">
+              ليدر المجموعة ومصمم الموقع
+            </div>
+            <div class="flex flex-wrap items-center md:justify-end gap-2 mt-0.5">
+              <span id="leader-name-text" class="text-lg sm:text-2xl font-black text-white ghost-link">
+                عبد الرحمن سمير محمد
+              </span>
+              <span class="mono-tech text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-md bg-black/85 border border-fuchsia-400/50 text-fuchsia-200 tracking-wider">
+                ELDASHASH
+              </span>
+            </div>
+            <div id="leader-bio-line" class="text-[11px] sm:text-xs text-purple-300/85 mt-0.5">
+              قائد فريق مجموعة THEBEST ومصمم تجربة عالم THEBEST التفاعلية — التواصل المباشر: abdelrhmansamirmohammed@gmail.com
+            </div>
+          </div>
+
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/25 via-purple-700/40 to-black border border-amber-300/40 flex items-center justify-center shrink-0 text-amber-300">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- TWO-COLUMN DASHBOARD GRID (Left: 5 Students | Right: School Cover Metadata) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- LEFT CARD (7 cols): 5 Students Buttons -->
+        <div class="lg:col-span-7 rounded-2xl bg-[#120723]/95 border border-purple-500/35 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-purple-500/25">
+              <div class="flex items-center gap-2">
+                <span class="text-fuchsia-400 text-base">✦</span>
+                <h2 id="students-card-heading" class="text-sm sm:text-lg font-black text-white">
+                  أسماء الطلاب الـ 5 (اضغط على أي اسم لفتح صفحته)
+                </h2>
+              </div>
+              <span id="students-card-hint" class="text-[11px] text-purple-300/80 font-semibold">
+                انقر للكشف عن الصفحة
+              </span>
+            </div>
+
+            <div id="five-students-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Rendered dynamically by JS for Students 1..5 -->
+            </div>
+          </div>
+
+          <div class="no-print mt-4 pt-3 border-t border-purple-500/20 flex flex-wrap items-center justify-between gap-2 text-xs text-purple-300/85">
+            <span id="five-students-footer-note">المجموعة: مجموعة THEBEST • 5 طلاب + صفحة 6 للمصادر</span>
+            <button
+              id="open-sources-shortcut-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-purple-900/60 hover:bg-purple-800 border border-fuchsia-400/35 text-fuchsia-200 font-extrabold transition cursor-pointer"
+            >
+              صفحة 6 — المصادر والمراجع ←
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT CARD (5 cols): School Cover Data ("بيانات الغلاف المدرسي") -->
+        <div class="lg:col-span-5 rounded-2xl bg-[#120723]/95 border border-purple-500/35 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-purple-500/25">
+              <div class="flex items-center gap-2">
+                <span class="text-fuchsia-400 text-base">🏛</span>
+                <h2 id="school-card-heading" class="text-sm sm:text-lg font-black text-white">
+                  بيانات الغلاف المدرسي
+                </h2>
+              </div>
+              <span class="mono-tech text-[11px] px-2.5 py-0.5 rounded-lg bg-purple-950 text-fuchsia-300 border border-purple-500/30">
+                THEBEST
+              </span>
+            </div>
+
+            <dl class="space-y-2.5 text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-3 py-1.5 border-b border-purple-500/15">
+                <dt id="lbl-gov" class="text-purple-300/80 font-bold">المحافظة:</dt>
+                <dd id="val-gov" class="font-black text-white text-end">محافظة الدقهلية</dd>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 py-1.5 border-b border-purple-500/15">
+                <dt id="lbl-dir" class="text-purple-300/80 font-bold">الإدارة التعليمية:</dt>
+                <dd id="val-dir" class="font-black text-white text-end">إدارة شرق المنصورة</dd>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 py-1.5 border-b border-purple-500/15">
+                <dt id="lbl-school" class="text-purple-300/80 font-bold">المدرسة:</dt>
+                <dd id="val-school" class="font-black text-white text-end">مدرسة محلة الدمنة الثانوية المشتركة</dd>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 py-1.5 border-b border-purple-500/15">
+                <dt id="lbl-subject" class="text-purple-300/80 font-bold">المادة:</dt>
+                <dd id="val-subject" class="font-black text-fuchsia-200 text-end">البرمجة والذكاء الاصطناعي</dd>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 py-1.5 border-b border-purple-500/15">
+                <dt id="lbl-grade" class="text-purple-300/80 font-bold">الصف والنظام:</dt>
+                <dd id="val-grade" class="font-black text-white text-end">الصف الثاني الثانوي — نظام بكالوريا</dd>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 py-1.5 border-b border-purple-500/15">
+                <dt id="lbl-class" class="text-purple-300/80 font-bold">الفصل:</dt>
+                <dd id="val-class" class="mono-tech font-black text-fuchsia-300 text-end">2/9</dd>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 py-1.5">
+                <dt id="lbl-group" class="text-purple-300/80 font-bold">المجموعة:</dt>
+                <dd id="val-group" class="font-black text-white text-end">مجموعة THEBEST</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-purple-500/20 flex items-center justify-between text-xs text-purple-300">
+            <span id="cover-world-tag">عالم TheBest</span>
+            <span class="mono-tech text-fuchsia-300 font-bold">6 Pages • PDF Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM 6-PAGE NAVIGATION BAR (Pages 1..5 Students + Page 6 Sources + "واجهة الدخول") -->
+      <div id="bottom-pages-nav" class="no-print pt-2">
+        <div class="flex items-center gap-2 overflow-x-auto pb-2">
+          <div id="six-page-tabs" class="flex items-stretch gap-2.5 flex-1 min-w-max">
+            <!-- Populated by JS (Pages 1..6) -->
+          </div>
+          <button
+            id="return-splash-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-[#1b0b34] hover:bg-purple-800 border border-fuchsia-400/45 text-purple-100 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shrink-0 transition cursor-pointer"
+          >
+            <span>✦</span>
+            <span id="return-splash-label">واجهة الدخول</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVE PAGE CONTENT VIEWER (Pages 1 to 6 Full Research Content) -->
+    <section id="active-page-section" class="neon-card rounded-[28px] p-5 sm:p-8 mt-6">
+      <div id="active-page-viewer">
+        <!-- Rendered dynamically for Page 1..6 -->
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TOOLS GRID: VISITOR COUNTER & LOG + AI ASSISTANT + UNIVERSAL EMAIL COMPOSER -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-start">
+
+      <!-- VISITOR COUNTER & KNOW WHO ENTERED (4 cols) -->
+      <section id="visitors-section" class="no-print lg:col-span-4 neon-card rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-purple-500/25">
+          <div>
+            <h2 id="visitors-title" class="text-base sm:text-lg font-black text-white">عداد الزوار ومعرفة الداخلين</h2>
+            <p id="visitors-sub" class="text-xs text-purple-300/80">تتبع رقمي وسجل بأسماء من دخلوا الموقع</p>
+          </div>
+          <div class="text-end">
+            <div id="visitor-counter-big" class="mono-tech text-2xl sm:text-3xl font-black text-fuchsia-300">147</div>
+            <div id="visitor-counter-caption" class="text-[11px] text-purple-400 font-bold">عدد الزوار</div>
+          </div>
+        </div>
+
+        <form id="visitor-form" class="space-y-2.5 mb-4">
+          <input
+            id="visitor-input-name"
+            type="text"
+            placeholder="اكتب اسم الشخص الذي دخل الموقع..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0c0518] border border-purple-500/40 text-xs sm:text-sm text-white placeholder-purple-400/50 focus:outline-none focus:border-fuchsia-400"
+          />
+          <div class="flex gap-2">
+            <select
+              id="visitor-input-device"
+              class="flex-1 px-3 py-2 rounded-xl bg-[#0c0518] border border-purple-500/40 text-xs sm:text-sm text-purple-100 focus:outline-none focus:border-fuchsia-400"
+            >
+              <option value="Auto">جهاز تلقائي</option>
+              <option value="Mobile">هاتف محمول</option>
+              <option value="Tablet">جهاز لوحي</option>
+              <option value="Computer / Laptop">كمبيوتر / لابتوب</option>
+            </select>
+            <button
+              id="visitor-submit-btn"
+              type="submit"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-700 to-fuchsia-700 hover:from-purple-600 hover:to-fuchsia-600 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer shrink-0"
+            >
+              تسجيل
+            </button>
+          </div>
+        </form>
+
+        <div class="flex items-center justify-between text-xs font-bold text-purple-300 mb-2">
+          <span id="visitor-log-heading">قائمة من دخلوا الموقع:</span>
+          <span id="visitor-log-badge" class="mono-tech text-fuchsia-300">0</span>
+        </div>
+        <ul id="visitor-log-ul" class="space-y-2 max-h-56 overflow-y-auto pe-1">
+          <!-- Populated by JS -->
+        </ul>
+      </section>
+
+      <!-- AI RESEARCH ASSISTANT (4 cols) -->
+      <section class="no-print lg:col-span-4 neon-card rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-purple-500/25">
+          <div>
+            <h2 id="ai-heading" class="text-base sm:text-lg font-black text-white">مساعد الذكاء الاصطناعي</h2>
+            <p id="ai-sub" class="text-xs text-purple-300/80">يجيب عن أسئلة البحث والبرمجة والذكاء الاصطناعي</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-purple-950 text-fuchsia-300 border border-fuchsia-400/35">
+            AI
+          </span>
+        </div>
+
+        <div id="ai-chips" class="flex flex-wrap gap-1.5 mb-3">
+          <!-- Quick prompts populated by JS -->
+        </div>
+
+        <div id="ai-messages" class="space-y-2.5 max-h-56 overflow-y-auto p-3 rounded-2xl bg-black/60 border border-purple-500/25 mb-3 text-xs sm:text-sm">
+          <!-- Messages populated by JS -->
+        </div>
+
+        <form id="ai-chat-form" class="flex gap-2">
+          <input
+            id="ai-question-input"
+            type="text"
+            placeholder="اسأل مساعد الذكاء الاصطناعي..."
+            class="flex-1 px-3.5 py-2 rounded-xl bg-[#0c0518] border border-purple-500/40 text-xs sm:text-sm text-white placeholder-purple-400/50 focus:outline-none focus:border-fuchsia-400"
+          />
+          <button
+            id="ai-ask-btn"
+            type="submit"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-700 to-fuchsia-700 hover:from-purple-600 hover:to-fuchsia-600 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer shrink-0"
+          >
+            اسأل
+          </button>
+        </form>
+      </section>
+
+      <!-- UNIVERSAL EMAIL SENDER TO EL-DASHASH (4 cols) -->
+      <section class="no-print lg:col-span-4 neon-card rounded-3xl p-5 sm:p-6">
+        <div class="pb-3 mb-3 border-b border-purple-500/25">
+          <h2 id="email-card-heading" class="text-base sm:text-lg font-black text-white">التواصل مع الدشاش</h2>
+          <p id="email-card-sub" class="text-xs text-purple-300/85 mt-0.5">
+            إرسال مباشر من أي جهاز (موبايل، تابلت، كمبيوتر، لابتوب) إلى:
+          </p>
+          <div class="mono-tech text-xs text-fuchsia-300 mt-1.5 bg-black/60 border border-purple-500/30 rounded-xl px-3 py-1.5 break-all">
+            abdelrhmansamirmohammed@gmail.com
+          </div>
+          <div id="detected-device-line" class="text-[11px] text-purple-400 font-bold mt-1.5"></div>
+        </div>
+
+        <form id="dashash-mail-form" class="space-y-2.5">
+          <input
+            id="mail-sender-name"
+            type="text"
+            required
+            placeholder="اسمك..."
+            class="w-full px-3.5 py-2 rounded-xl bg-[#0c0518] border border-purple-500/40 text-xs sm:text-sm text-white placeholder-purple-400/50 focus:outline-none focus:border-fuchsia-400"
+          />
+          <input
+            id="mail-sender-subject"
+            type="text"
+            required
+            placeholder="عنوان الرسالة..."
+            class="w-full px-3.5 py-2 rounded-xl bg-[#0c0518] border border-purple-500/40 text-xs sm:text-sm text-white placeholder-purple-400/50 focus:outline-none focus:border-fuchsia-400"
+          />
+          <textarea
+            id="mail-sender-body"
+            rows="3"
+            required
+            placeholder="اكتب رسالتك إلى الدشاش..."
+            class="w-full px-3.5 py-2 rounded-xl bg-[#0c0518] border border-purple-500/40 text-xs sm:text-sm text-white placeholder-purple-400/50 focus:outline-none focus:border-fuchsia-400"
+          ></textarea>
+
+          <button
+            id="mail-send-btn"
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-fuchsia-700 via-purple-700 to-purple-900 hover:from-fuchsia-600 hover:to-purple-800 text-white text-xs sm:text-sm font-black border border-fuchsia-300/35 shadow-lg transition cursor-pointer"
+          >
+            إرسال عبر تطبيق البريد (Mailto)
+          </button>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a
+              id="gmail-web-link"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=abdelrhmansamirmohammed@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-2 px-2.5 rounded-xl bg-black/65 hover:bg-purple-950 border border-purple-500/35 text-purple-200 text-xs font-bold text-center transition"
+            >
+              فتح Gmail Web
+            </a>
+            <button
+              id="copy-mail-compose-btn"
+              type="button"
+              class="py-2 px-2.5 rounded-xl bg-black/65 hover:bg-purple-950 border border-purple-500/35 text-fuchsia-200 text-xs font-bold transition cursor-pointer"
+            >
+              نسخ الرسالة كاملة
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- CLOSING BANNER ("أهلا بيك في عالم الدشاش") -->
+    <footer class="neon-card rounded-[28px] p-6 sm:p-8 mt-6 text-center">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1 rounded-full bg-purple-950/80 border border-purple-400/35 text-purple-200 text-xs font-bold mb-3">
+        <span>مجموعة THEBEST</span>
+        <span>•</span>
+        <span>محافظة الدقهلية — إدارة شرق المنصورة — مدرسة محلة الدمنة الثانوية المشتركة</span>
+        <span>•</span>
+        <span class="mono-tech">2/9</span>
+      </div>
+
+      <h2 id="closing-phrase" class="text-2xl sm:text-4xl md:text-5xl font-black text-white horror-title mb-2">
+        أهلا بيك في عالم الدشاش
+      </h2>
+
+      <p id="closing-sub" class="text-xs sm:text-sm text-purple-300/85 max-w-2xl mx-auto">
+        الصف الثاني الثانوي نظام بكالوريا — مادة البرمجة والذكاء الاصطناعي • ليدر المجموعة ومصمم الموقع: عبد الرحمن سمير محمد (ELDASHASH)
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // 1. RESEARCH DATA FROM "مشروع البرمجه الاساسي.pdf" (6 PAGES)
+      // =========================================================================
+      const PAGES_DATA = [
+        {
+          page: 1,
+          axisLabelAr: "صفحة 1 — المحور 1",
+          axisLabelEn: "Page 1 — Axis 1",
+          studentAr: "عبد الرحمن سمير محمد الجندي",
+          studentEn: "Abdelrahman Samir Mohammed El-Gendy",
+          badgeAr: "ليدر المجموعة ومصمم الموقع (ELDASHASH) • الجزء الأول",
+          badgeEn: "Group Leader & Designer (ELDASHASH) • Part 1",
+          titleAr: "الجزء الأول: تطور المعالجات وطاقة الخوادم",
+          titleEn: "Part 1: Evolution of Processors & Server Power",
+          leadAr:
+            "يتناول هذا الجزء تطور الحواسيب والمعالجات منذ أربعينيات القرن العشرين من الصمامات المفرغة والترانزستور والدوائر المتكاملة والمعالجات الدقيقة وصولًا إلى المعالجات الحديثة وقانون مور، وتحليل أثر كل جيل على الطاقة لكل عملية حسابية واستهلاك طاقة الخوادم ووسائل تحسين الكفاءة.",
+          leadEn:
+            "Explores processor and computer evolution from 1940s vacuum tubes, transistors, ICs, and microprocessors to modern chips and Moore's Law, analyzing energy per operation, server power, and data center efficiency.",
+          blocks: [
+            {
+              headingAr: "السؤال الرئيس ومقدمة البحث",
+              headingEn: "Research Question & Introduction",
+              textAr:
+                "ما أثر استمرار تصغير حجم معالجات الحواسيب تطبيقًا لقانون مور على خفض استهلاك الطاقة الكهربائية في أجهزة الخوادم؟ وكيف تطورت المعالجات والحواسيب منذ الأربعينيات حتى اليوم، وما أثر كل جيل في استهلاك الطاقة لكل عملية حسابية؟ ومع اعتماد الحياة الحديثة على الحواسيب والخوادم في الاتصالات والخدمات المصرفية والتعليم والتجارة الإلكترونية والذكاء الاصطناعي وتخزين البيانات الضخمة، أصبحت الكهرباء والتبريد من أهم التحديات التي تواجه مراكز البيانات."
+            },
+            {
+              headingAr: "أولًا: الصمامات المفرغة وبدايات الحوسبة في الأربعينيات",
+              headingEn: "1. Vacuum Tubes & 1940s Computing",
+              textAr:
+                "ظهرت الحواسيب الإلكترونية الأولى في الأربعينيات معتمدة على الصمامات المفرغة للتحكم بالتيار وتمثيل الإشارات المنطقية. كانت كبيرة الحجم وتولد حرارة مرتفعة وتستهلك كهرباء كبيرة وتشغل غرفًا كاملة وتحتاج تبريدًا وصيانة مستمرة (مثل حاسوب ENIAC)، وكان استهلاك الطاقة لكل عملية حسابية مرتفعًا لأن جزءًا كبيرًا من الطاقة يتحول إلى حرارة، لكنها فتحت الطريق للحوسبة السريعة."
+            },
+            {
+              headingAr: "ثانيًا: الترانزستور وتحسين الكفاءة في الخمسينيات والستينيات",
+              headingEn: "2. Transistors & 1950s–1960s Efficiency",
+              textAr:
+                "مثل اختراع الترانزستور وانتشاره في الخمسينيات تحولًا جذريًا؛ إذ حل محل الصمام المفرغ لأنه أصغر حجمًا وأقل استهلاكًا للطاقة وأقل حرارة وأطول عمرًا وأكثر موثوقية. أدى ذلك إلى حواسيب أصغر وأسرع وتقليل متطلبات الكهرباء والتبريد والصيانة، وتحسنت الطاقة اللازمة لكل عملية بفضل التحكم بالإشارات عبر عنصر شبه موصل صغير."
+            },
+            {
+              headingAr: "ثالثًا: الدوائر المتكاملة وثورة التصغير",
+              headingEn: "3. Integrated Circuits & Miniaturization",
+              textAr:
+                "في أواخر الخمسينيات والستينيات جمعت الدوائر المتكاملة الترانزستورات والمقاومات على شريحة واحدة من أشباه الموصلات بدل توصيل عناصر منفصلة بتوصيلات طويلة، فقلّ الحجم والوزن وتحسنت السرعة والموثوقية وقصرت المسارات والسعات الكهربائية فانخفضت الطاقة المهدرة وطاقة كل عملية حسابية."
+            },
+            {
+              headingAr: "رابعًا: المعالجات الدقيقة وظهور الحواسيب الشخصية",
+              headingEn: "4. Microprocessors & Personal Computers",
+              textAr:
+                "دمجت المعالجات الدقيقة في السبعينيات وحدة المعالجة المركزية في دائرة متكاملة واحدة مما ساعد على انتشار الحواسيب الشخصية وتطورها في الثمانينيات والتسعينيات. ارتبط ذلك بقانون مور الذي يصف اتجاهًا تاريخيًا لزيادة كثافة الترانزستورات على الشريحة، وهو ملاحظة عن كثافة الترانزستورات وليس قانونًا فيزيائيًا يضمن تلقائيًا انخفاض إجمالي الطاقة في كل جيل."
+            },
+            {
+              headingAr: "خامسًا: المعالجات الحديثة وقانون مور",
+              headingEn: "5. Modern Processors & Moore's Law",
+              textAr:
+                "تضم الشرائح الحديثة مليارات الترانزستورات وتنفذ مليارات أو تريليونات العمليات في الثانية مع تعدد الأنوية والذاكرة المخبأة ومسرعات الرسوميات والذكاء الاصطناعي وتغيير التردد والجهد حسب الحمل. ومع الوصول لأبعاد صغيرة جدًا تظهر تحديات تسرب التيار وكثافة الحرارة، فلم يعد التحسين يعتمد على التصغير وحده بل على المعمارية والتوازي والبرمجيات والشرائح المتخصصة."
+            },
+            {
+              headingAr: "سادسًا: أثر تطور المعالجات على استهلاك طاقة الخوادم",
+              headingEn: "6. Processor Evolution & Server Power",
+              textAr:
+                "تعمل الخوادم غالبًا على مدار الساعة، لذا يحقق أي تحسن صغير في كفاءة الطاقة وفرًا كبيرًا عند تكراره على آلاف الأجهزة. ومع ذلك قد يرتفع إجمالي استهلاك الخوادم مع زيادة الطلب على الخدمات الرقمية والذكاء الاصطناعي وتشغيل خوادم أكثر أو أقوى وأنظمة التبريد والطاقة الاحتياطية؛ فيجب التمييز بين كفاءة المعالج (الطاقة لكل عملية أو الأداء لكل واط) وإجمالي استهلاك مركز البيانات."
+            },
+            {
+              headingAr: "سابعًا: وسائل تحسين كفاءة الطاقة في مراكز البيانات",
+              headingEn: "7. Improving Data Center Energy Efficiency",
+              textAr:
+                "يمكن خفض استهلاك الكهرباء عبر اختيار معالجات مناسبة للحمل، تفعيل أوضاع توفير الطاقة، دمج الأحمال واستخدام المحاكاة الافتراضية والحاويات، تحسين التبريد وتدفق الهواء ومزودات الطاقة، مراقبة الحرارة والأحمال باستمرار، الاستفادة من الطاقة المتجددة وجدولة المهام كثيفة الاستهلاك، واستخدام المسرعات المتخصصة (GPU / TPU) للمهام المتوازية المناسبة."
+            }
+          ]
+        },
+        {
+          page: 2,
+          axisLabelAr: "صفحة 2 — المحور 2",
+          axisLabelEn: "Page 2 — Axis 2",
+          studentAr: "عبد المجيد محمد عبد المجيد",
+          studentEn: "Abdelmagid Mohammed Abdelmagid",
+          badgeAr: "إعداد: عبد المجيد محمد • الجزء الثاني",
+          badgeEn: "Author: Abdelmagid Mohammed • Part 2",
+          titleAr: "الجزء الثاني: التحديات الفيزيائية لتصغير المعالجات",
+          titleEn: "Part 2: Physical Challenges of Processor Miniaturization",
+          leadAr:
+            "يحلل هذا الجزء التحديات الفيزيائية التي تهدد استمرار تصغير المعالجات وفق قانون مور، وخاصة تيارات التسرب وارتفاع الحرارة والعلاقة المتبادلة بينهما، وأثر ذلك على الطاقة الساكنة واستهلاك الخوادم ومراكز البيانات وطرق مواجهة الصناعة لها.",
+          leadEn:
+            "Analyzes physical limits to transistor scaling under Moore's Law: leakage currents, heat rise, their mutual feedback loop, static power on servers, and industrial solutions.",
+          blocks: [
+            {
+              headingAr: "أولًا: ما المقصود بتيارات التسرب؟",
+              headingEn: "1. What Are Leakage Currents?",
+              textAr:
+                "يعمل الترانزستور كمفتاح إلكتروني يسمح بمرور التيار أو يمنعه. وعند تصغير أبعاد الترانزستور وتقليل طول القناة وترقيق طبقات العزل يصعب التحكم في حركة الإلكترونات، فتمر بعض الإلكترونات رغم كون الترانزستور في وضع الإيقاف؛ وهذا هو تيار التسرب الذي قد يظهر عبر العازل أو بين مناطق الترانزستور حتى دون تنفيذ عملية حسابية مفيدة أو أثناء خمول الدائرة."
+            },
+            {
+              headingAr: "ثانيًا: أثر تيارات التسرب على استهلاك الطاقة",
+              headingEn: "2. Impact of Leakage Currents on Power",
+              textAr:
+                "يؤدي تيار التسرب إلى زيادة استهلاك الطاقة الساكنة التي يستهلكها المعالج لمجرد بقائه في حالة التشغيل حتى عند انخفاض الحمل أو خمول الدوائر. وفي الخوادم التي تعمل لساعات طويلة وعلى مدار اليوم يتراكم التسرب عبر آلاف المعالجات والخوادم ويتحول إلى حرارة تزيد الحاجة للتبريد، رغم أن التصاميم والمواد الحديثة تقلل منه."
+            },
+            {
+              headingAr: "ثالثًا: ارتفاع الحرارة داخل المعالجات",
+              headingEn: "3. Heat Rise Inside Processors",
+              textAr:
+                "تتركز الطاقة الحرارية في مساحة صغيرة عند تكديس أعداد كبيرة من العناصر الإلكترونية بترددات مرتفعة. وإذا لم تنتقل الحرارة بعيدًا بكفاءة ترتفع درجة الحرارة وتتأثر السرعة والاستقرار وعمر المكونات، خاصة في الخوادم التي تشغل قواعد البيانات والسحابة وتدريب الذكاء الاصطناعي، كما تزيد تيارات التسرب وفواقد الدوائر من الحرارة."
+            },
+            {
+              headingAr: "رابعًا: العلاقة المتبادلة بين الحرارة وتيارات التسرب",
+              headingEn: "4. Mutual Relationship Between Heat & Leakage",
+              textAr:
+                "ترتبط الحرارة وتيارات التسرب بحلقة تأثير متبادل: ارتفاع الحرارة يزيد بعض آليات التسرب الكهربائي فيرتفع الاستهلاك الساكن، ومرور تيار إضافي يولد حرارة أخرى. لذلك تستخدم المعالجات الحديثة التحكم في الجهد والتردد والحرارة وقد تخفض سرعة التشغيل تلقائيًا لحماية الشريحة عند الاقتراب من الحدود الحرارية."
+            },
+            {
+              headingAr: "خامسًا: أثر الحرارة على استهلاك الخوادم ومراكز البيانات",
+              headingEn: "5. Impact of Heat on Servers & Data Centers",
+              textAr:
+                "تحتاج الخوادم إلى مراوح ومشتتات حرارية وأنظمة تكييف وتبريد لإخراج الحرارة من غرفة الخوادم. وكلما زادت الحرارة الناتجة زادت الطاقة التي تحتاج إليها أنظمة التبريد، مما يرفع استهلاك الكهرباء غير المباشر في مركز البيانات، خاصة عند تشغيل آلاف الخوادم بكثافة عالية."
+            },
+            {
+              headingAr: "سادسًا: كيف تواجه الصناعة هذه التحديات؟ وسابعًا: التقييم العام",
+              headingEn: "6. Industry Solutions & 7. Overall Evaluation",
+              textAr:
+                "تواجه الصناعة التسرب بتطوير مواد عازلة وبنى ترانزستورية أدق وإيقاف الأجزاء غير المستخدمة وخفض الجهد والتردد، وتواجه الحرارة بتحسين توزيع الحرارة والمشتتات وتدفق الهواء وممرات الهواء والتبريد الكفء وتوازن الأحمال. والتحديان مترابطان ولا يكفي التصغير وحده لخفض الطاقة دون تكامل عدة حلول تقنية."
+            }
+          ]
+        },
+        {
+          page: 3,
+          axisLabelAr: "صفحة 3 — المحور 3",
+          axisLabelEn: "Page 3 — Axis 3",
+          studentAr: "إسلام أحمد عبد الغفار",
+          studentEn: "Islam Ahmed Abdelghaffar",
+          badgeAr: "إعداد: إسلام أحمد عبد الغفار • الجزء الثالث",
+          badgeEn: "Author: Islam Ahmed Abdelghaffar • Part 3",
+          titleAr: "الجزء الثالث: تقييم أثر النمو في الطلب على الخدمات الرقمية على استهلاك الطاقة في مراكز البيانات",
+          titleEn: "Part 3: Impact of Digital Service Demand Growth on Data Center Energy",
+          leadAr:
+            "يقيّم هذا الجزء أثر التوسع في الخدمات السحابية والذكاء الاصطناعي والهواتف الذكية على استهلاك الطاقة في مراكز البيانات، ويفسر لماذا يرتفع الاستهلاك الكلي رغم تحسن كفاءة المعالجات (بما في ذلك أثر الارتداد)، مع استعراض التبريد ومؤشرات قياس الاستهلاك مثل PUE.",
+          leadEn:
+            "Evaluates cloud services, AI, and smartphones on data center power demand, why total power can rise despite efficiency gains (rebound effect), cooling, and metrics like PUE.",
+          blocks: [
+            {
+              headingAr: "1. التوسع في الخدمات السحابية و 2. الذكاء الاصطناعي وزيادة الأحمال الحسابية",
+              headingEn: "1. Cloud Expansion & 2. AI Compute Growth",
+              textAr:
+                "نقل البيانات والبرامج والتطبيقات إلى السحابة يعتمد على آلاف أو ملايين الخوادم والتخزين والشبكات والتبريد على مدار الساعة. كما يتطلب تدريب وتشغيل نماذج الذكاء الاصطناعي والترجمة والتعرف على الصور والصوت والمساعدات الذكية عمليات متكررة هائلة، مما قد يرفع الطاقة الإجمالية حتى لو انخفضت طاقة العملية الواحدة بسبب تضاعف عدد الطلبات."
+            },
+            {
+              headingAr: "3. الهواتف الذكية واتساع قاعدة المستخدمين و 4. لماذا يرتفع الاستهلاك الكلي؟",
+              headingEn: "3. Smartphones & 4. Why Total Energy Rises",
+              textAr:
+                "تعتمد الهواتف الذكية في الفيديو عالي الدقة ورفع الصور والمزامنة والخرائط والتطبيقات على خوادم وشبكات بعيدة تزيد حركة البيانات. ويرتفع الاستهلاك الكلي رغم تحسن كفاءة المعالج بسبب عدد الخوادم وحجم البيانات والتبريد وما يُعرف بـ «أثر الارتداد» حيث يؤدي انخفاض التكلفة أو تحسن السرعة إلى زيادة الإقبال وتضاعف عدد المهام."
+            },
+            {
+              headingAr: "5. التبريد والبنية التحتية و 6. تقييم حجم التأثير والعوامل التي تحد منه",
+              headingEn: "5. Cooling & Infrastructure & 6. Impact Assessment",
+              textAr:
+                "تتحول نسبة كبيرة من كهرباء الخوادم إلى حرارة وتوجد خسائر في تحويل الكهرباء وتوزيعها وأنظمة النسخ الاحتياطي، لذا يُنظر إلى المنشأة كاملة. ويختلف التأثير حسب نوع الخدمة وحداثة المركز ومصدر الطاقة، ويمكن الحد منه برفع استغلال الأجهزة وتطوير البرمجيات وتحسين التبريد والطاقة المتجددة وتوزيع الأحمال."
+            },
+            {
+              headingAr: "7. مؤشرات تساعد على قياس الاستهلاك",
+              headingEn: "7. Metrics for Measuring Consumption",
+              textAr:
+                "من أهم المؤشرات: إجمالي الكهرباء المستهلكة خلال فترة زمنية، والطاقة المستخدمة مقارنة بحجم العمل المنجز أو عدد الطلبات، ومؤشر كفاءة استخدام الطاقة في المنشأة (PUE) الذي يقارن إجمالي طاقة مركز البيانات بالطاقة التي تصل إلى معدات تقنية المعلومات (وكلما اقترب من 1 قلّ نصيب التبريد والخدمات المساندة، مع ضرورة قياس كفاءة المعالج والعمل المفيد أيضًا)."
+            }
+          ]
+        },
+        {
+          page: 4,
+          axisLabelAr: "صفحة 4 — المحور 4",
+          axisLabelEn: "Page 4 — Axis 4",
+          studentAr: "عمر محمد إسماعيل",
+          studentEn: "Omar Mohammed Ismail",
+          badgeAr: "إعداد: عمر محمد السيد إسماعيل • الجزء الرابع",
+          badgeEn: "Author: Omar Mohammed Elsayed Ismail • Part 4",
+          titleAr: "الجزء الرابع: مقارنة خوادم عام 2010 بالخوادم الحديثة من حيث الأداء والذاكرة والطاقة",
+          titleEn: "Part 4: Comparing 2010 Servers with Modern Servers (Performance, Memory & Power)",
+          leadAr:
+            "يقدم مقارنة عملية بين خادم مؤسسي نموذجي من عام 2010 بمعالجين Intel Xeon X5680 وخادم حديث بمعالج AMD EPYC 9965 من حيث الأنوية والخيوط والتردد والذاكرة (DDR3 مقابل DDR5) والقدرة الحرارية (TDP) وكفاءة العمل المنجز مقابل كل واط.",
+          leadEn:
+            "Compares a representative 2010 server (2x Intel Xeon X5680) with a modern server (AMD EPYC 9965) across cores/threads, clock speed, DDR3 vs. DDR5 memory, TDP, and work per watt.",
+          comparisonRows: [
+            { item: "المعالج", s2010: "Intel Xeon X5680 (معالجان)", sMod: "AMD EPYC 9965 (معالج واحد أو حسب التصميم)" },
+            { item: "الأنوية / الخيوط", s2010: "12 نواة / 24 خيطًا إجمالًا", sMod: "192 نواة / 384 خيطًا" },
+            { item: "التردد", s2010: "3.33 جيجاهرتز لكل معالج", sMod: "أساسي 2.25 جيجاهرتز ويصل إلى 3.7 جيجاهرتز" },
+            { item: "الذاكرة", s2010: "ذاكرة DDR3 (سعة وقنوات أقل بكثير)", sMod: "ذاكرة DDR5 (يدعم المعالج حتى 6 تيرابايت وفق مواصفات AMD)" },
+            { item: "عرض نطاق الذاكرة", s2010: "أقل بكثير من منصات DDR5 الحديثة", sMod: "12 قناة ذاكرة DDR5 وسرعة تصل إلى 6400" },
+            { item: "قدرة المعالج الحرارية (TDP)", s2010: "130 واط لكل معالج (260 واط للمعالجين)", sMod: "500 واط للمعالج" },
+            { item: "استهلاك الخادم الكامل", s2010: "قدّرته إنتل في مثال خادم ثنائي المقبس من جيل Xeon 5600 بنحو 383 واط أثناء النشاط", sMod: "لا يوجد رقم ثابت؛ يعتمد على اللوحة والذاكرة والأقراص والمراوح ومزودات الطاقة والحمل الفعلي" }
+          ],
+          blocks: [
+            {
+              headingAr: "1. نموذج المقارنة و 2. مقارنة المواصفات الأساسية",
+              headingEn: "1. Comparison Model & 2. Basic Specifications",
+              textAr:
+                "مقارنة خادم عام 2010 بمعالجين Intel Xeon X5680 بخادم حديث يعتمد على AMD EPYC 9965 مثال تمثيلي عملي يوضح القفزة من 12 نواة / 24 خيطًا إلى 192 نواة / 384 خيطًا في معالج واحد، وارتفاع TDP من 130 واط لكل معالج إلى 500 واط في EPYC 9965."
+            },
+            {
+              headingAr: "3. الأداء وعدد العمليات في الثانية و 4. سعة الذاكرة وسرعتها",
+              headingEn: "3. Throughput & 4. Memory Capacity and Speed",
+              textAr:
+                "يمنح EPYC 9965 بـ 192 نواة و384 خيطًا قدرة متوازية عالية تقاس بمعايير مثل SPEC CPU حسب الحمل. كما انتقلت الذاكرة من DDR3 محدودة السعة والعرض إلى DDR5 عبر 12 قناة وبسعة تصل إلى 6 تيرابايت للمعالج وفق مواصفات AMD مما يدعم قواعد بيانات أضخم وآلات افتراضية أكثر وأحمال ذكاء اصطناعي أكبر."
+            },
+            {
+              headingAr: "5. استهلاك الطاقة والكفاءة و 6. خلاصة المقارنة",
+              headingEn: "5. Power, Efficiency & 6. Comparison Summary",
+              textAr:
+                "قد تكون قدرة المعالج الحديث أعلى بالواط المطلق، لكن الأهم هو مقدار العمل المنجز مقابل كل واط. يستطيع خادم حديث إنجاز مهام كانت تحتاج لعدة خوادم قديمة مما قد يقلل عدد الأجهزة والمساحة والتبريد، بينما يتوقف خفض فاتورة الكهرباء الفعلية على حجم الحمل وعدد الخوادم وكفاءة التبريد ومصدر الطاقة."
+            }
+          ]
+        },
+        {
+          page: 5,
+          axisLabelAr: "صفحة 5 — المحور 5",
+          axisLabelEn: "Page 5 — Axis 5",
+          studentAr: "أحمد إيهاب",
+          studentEn: "Ahmed Ehab",
+          badgeAr: "إعداد: أحمد إيهاب • الجزء الخامس",
+          badgeEn: "Author: Ahmed Ehab • Part 5",
+          titleAr: "الجزء الخامس: تقييم دور المعالجات المتخصصة GPU و TPU في تحسين كفاءة الطاقة",
+          titleEn: "Part 5: Evaluating GPU & TPU Accelerators for Energy Efficiency",
+          leadAr:
+            "يقيّم هذا الجزء دور وحدات معالجة الرسوميات (GPU) ووحدات معالجة الموترات (TPU) إلى جانب المعالج المركزي (CPU) في تسريع العمليات المتوازية والذكاء الاصطناعي وتحسين الأداء لكل واط، مع توضيح حدودها التقنية ومعايير الحكم على الكفاءة.",
+          leadEn:
+            "Evaluates GPU and TPU accelerators alongside CPU for parallel workloads and AI efficiency, hardware/software limits, and fair efficiency benchmarking.",
+          accelRows: [
+            { type: "CPU", prominent: "مهام النظام والبرامج العامة", strength: "مرونة عالية وتنوع في المهام", limits: "أقل كفاءة في بعض الأحمال المتوازية الضخمة" },
+            { type: "GPU", prominent: "الرسوميات والحوسبة المتوازية والذكاء الاصطناعي", strength: "عدد كبير من وحدات الحساب المتوازية", limits: "استهلاك مرتفع عند الحمل الكبير، وليس مثاليًا لكل مهمة" },
+            { type: "TPU", prominent: "تدريب وتشغيل نماذج التعلم الآلي والشبكات العصبية", strength: "تسريع عمليات الموترات الشائعة في الشبكات والنماذج العصبية", limits: "تخصص أكبر واعتماد على توافق البرامج" }
+          ],
+          blocks: [
+            {
+              headingAr: "1. لماذا ظهرت أهمية المعالجات المتخصصة؟",
+              headingEn: "1. Why Specialized Processors Matter",
+              textAr:
+                "مع تباطؤ الزيادة التقليدية في سرعة المعالجات العامة وتزايد تحديات الطاقة والحرارة، ظهرت معالجات متخصصة مثل GPU و TPU لتعمل مع CPU: يدير CPU النظام والمهام العامة بينما تنفذ GPU أو TPU العمليات المتوازية والمصفوفات والمتجهات في الذكاء الاصطناعي بوقت أقل وطاقة أقل لكل نتيجة مناسبة."
+            },
+            {
+              headingAr: "2. كيف يساعد GPU في كفاءة الطاقة؟ و 3. دور TPU في تسريع الذكاء الاصطناعي",
+              headingEn: "2. GPU Energy Efficiency & 3. TPU in AI Acceleration",
+              textAr:
+                "تضم GPU آلاف وحدات الحساب الصغيرة المناسبة للصور والفيديو والمحاكاة والتعلم العميق لرفع الأداء لكل واط عند ملاءمة الحمولة. وتسرّع TPU ضرب المصفوفات وحسابات الموترات للشبكات العصبية عبر مسارات بيانات وذاكرة عالية السرعة وترابط متعدد الوحدات بحسب النموذج والبرمجيات وحجم الدفعات وسرعة نقل البيانات."
+            },
+            {
+              headingAr: "5. أبرز حدود المعالجات المتخصصة",
+              headingEn: "5. Key Limitations of Specialized Processors",
+              textAr:
+                "أولًا: ليست كل البرامج قابلة للتوازي فالمهام المتتابعة تناسب CPU. ثانيًا: نقل البيانات قد يصبح عنق زجاجة في الوقت والطاقة والانتظار. ثالثًا: ارتفاع القدرة الكهربائية والحرارة وحاجة التبريد على مستوى النظام. رابعًا: التكلفة والتوافق والبرمجيات والمكتبات الخاصة. خامسًا: عدم استغلال كامل العتاد في المهام الصغيرة أو قليلة الطلبات."
+            },
+            {
+              headingAr: "6. تقييم مدى التحسن و 7. معايير الحكم على الكفاءة",
+              headingEn: "6. Efficiency Gain Assessment & 7. Efficiency Criteria",
+              textAr:
+                "تحسن GPU و TPU كفاءة الطاقة للأحمال المناسبة وتقللان عدد الخوادم، لكن التحسن ليس مطلقًا بسبب توسع الاستخدام ونمو حجم العمل. وللحكم العادل يجب قياس الطاقة لإنجاز مهمة محددة (مثل الصور أو الرموز أو العمليات لكل واط) في ظروف ثابتة وعلى مستوى النظام الكامل (معالج، ذاكرة، شبكة، تبريد)."
+            }
+          ]
+        },
+        {
+          page: 6,
+          axisLabelAr: "صفحة 6 — المراجع",
+          axisLabelEn: "Page 6 — References",
+          studentAr: "المصادر والمراجع",
+          studentEn: "Sources & References",
+          badgeAr: "الصفحة 6 • المصادر والمراجع العلمية",
+          badgeEn: "Page 6 • Scientific & Technical Sources",
+          titleAr: "المصادر والمراجع المعتمدة في البحث",
+          titleEn: "Approved Research Sources & References",
+          leadAr:
+            "قائمة المصادر والمراجع العلمية والتقنية الواردة في البحث (قانون مور وطاقة الخوادم: بين كفاءة المعالجات والطلب المتزايد على الحوسبة).",
+          leadEn:
+            "Scientific and technical references cited in the research paper on Moore's Law and server energy efficiency.",
+          sourcesList: [
+            "Moore, Gordon E. (1965). \"Cramming More Components onto Integrated Circuits.\" Electronics, Volume 38, Number 8 (مرجع قانون مور وتطور كثافة الترانزستورات).",
+            "Intel: Intel Xeon Processor X5680 Product Specifications — مواصفات معالج Xeon X5680 (أنوية، تردد، قدرة حرارية TDP 130W) ومواصفات سلسلة Intel Xeon Processor 5600 (2010).",
+            "Intel: \"New servers deliver more performance, more savings, and faster estimated ROI\" — مثال خادم ثنائي المقبس من جيل Xeon 5600 واستهلاك بنحو 383W أثناء النشاط.",
+            "AMD: AMD EPYC 9965 Product Specifications & EPYC 9005 Series Processors Datasheet — مواصفات المعالج الحديث (192 نواة، 384 خيطًا، TDP 500W، قنوات DDR5 والسعة القصوى للذاكرة حتى 6 تيرابايت).",
+            "Jouppi, Norman P., et al. (2017). \"In-Datacenter Performance Analysis of a Tensor Processing Unit.\" ISCA / ACM. https://doi.org/10.1145/3140659.3080246",
+            "Google Cloud. \"Cloud TPU Documentation\" — وصف وحدات TPU واستخدامها في تدريب وتشغيل نماذج التعلم الآلي. https://cloud.google.com/tpu/docs",
+            "NVIDIA. \"GPU Computing Documentation / Data Center GPU Documentation\" — مبادئ الحوسبة المتوازية واستخدام وحدات GPU في مراكز البيانات. https://docs.nvidia.com/cuda",
+            "International Energy Agency (IEA) 4E. (2023). \"Policies for Data Centre Energy Efficiency: Scope, Trends and Availability of Data.\"",
+            "Google Data Centers. \"Efficiency and Power Usage Effectiveness (PUE).\" https://www.datacenters.google/efficiency",
+            "Standard Performance Evaluation Corporation (SPEC). \"SPECpower_ssj2008\" — معيار قياس أداء الخوادم مقابل استهلاك الطاقة. https://www.spec.org/power_ssj2008",
+            "Barroso, Luiz André, Urs Hölzle, and Parthasarathy Ranganathan. \"The Datacenter as a Computer: Designing Warehouse-Scale Machines.\" Morgan & Claypool (فصول كفاءة الطاقة وقياس PUE و SPUE).",
+            "US Department of Energy: Reports and resources on data center energy efficiency — أهمية قياس استهلاك الطاقة على مستوى مركز البيانات."
+          ]
+        }
+      ];
+
+      // =========================================================================
+      // 2. TRANSLATIONS (AR, EN, FR, DE)
+      // =========================================================================
+      const TRANSLATIONS = {
+        ar: {
+          dir: "rtl",
+          splashGroupPill: "مجموعة THEBEST • عالم TheBest",
+          splashSubjectPill: "الصف الثاني الثانوي نظام بكالوريا — البرمجة والذكاء الاصطناعي",
+          splashHeroTitle: "أهلا بيك في THEBESTWORLD",
+          splashResearchTitle: "قانون مور وطاقة الخوادم: بين كفاءة المعالجات والطلب المتزايد على الحوسبة",
+          splashLeaderTag: "ليدر المجموعة ومصمم الموقع",
+          splashVisitorLabel: "سجّل اسمك قبل الدخول (اختياري — لمعرفة من دخل الموقع):",
+          splashVisitorPlaceholder: "مثال: زائر / طالب / معلم...",
+          enterWorldBtnText: "دخول عالم TheBest",
+          topVisitorLabel: "الزوار:",
+          audioOff: "صوت الرعب: مغلق",
+          audioOn: "صوت الرعب: نشط",
+          printPdfText: "طباعة PDF",
+          heroTrackBadge: "الصف الثاني الثانوي نظام بكالوريا — مادة البرمجة والذكاء الاصطناعي",
+          mainWelcomeHeading: "أهلا بيك في THEBESTWORLD",
+          mainResearchSubtitle: "قانون مور وطاقة الخوادم: بين كفاءة المعالجات والطلب المتزايد على الحوسبة",
+          mainPlatformDesc: "منصة بحثية تفاعلية من 6 صفحات تضم محاور الطلاب الخمسة وصفحة المصادر والمراجع، ضمن أجواء بنفسجية وسوداء مرعبة فاخرة.",
+          copyLeaderEmailBtn: "نسخ البريد",
+          leaderRoleCaption: "ليدر المجموعة ومصمم الموقع",
+          leaderNameText: "عبد الرحمن سمير محمد",
+          leaderBioLine: "قائد فريق مجموعة THEBEST ومصمم تجربة عالم THEBEST التفاعلية — التواصل المباشر: abdelrhmansamirmohammed@gmail.com",
+          studentsCardHeading: "أسماء الطلاب الـ 5 (اضغط على أي اسم لفتح صفحته)",
+          studentsCardHint: "انقر للكشف عن الصفحة",
+          fiveStudentsFooterNote: "المجموعة: مجموعة THEBEST • 5 طلاب + صفحة 6 للمصادر",
+          openSourcesShortcutBtn: "صفحة 6 — المصادر والمراجع ←",
+          schoolCardHeading: "بيانات الغلاف المدرسي",
+          lblGov: "المحافظة:",
+          valGov: "محافظة الدقهلية",
+          lblDir: "الإدارة التعليمية:",
+          valDir: "إدارة شرق المنصورة",
+          lblSchool: "المدرسة:",
+          valSchool: "مدرسة محلة الدمنة الثانوية المشتركة",
+          lblSubject: "المادة:",
+          valSubject: "البرمجة والذكاء الاصطناعي",
+          lblGrade: "الصف والنظام:",
+          valGrade: "الصف الثاني الثانوي — نظام بكالوريا",
+          lblClass: "الفصل:",
+          lblGroup: "المجموعة:",
+          valGroup: "مجموعة THEBEST",
+          coverWorldTag: "عالم TheBest",
+          returnSplashLabel: "واجهة الدخول",
+          visitorsTitle: "عداد الزوار ومعرفة الداخلين",
+          visitorsSub: "تتبع رقمي وسجل بأسماء من دخلوا الموقع",
+          visitorCounterCaption: "عدد الزوار",
+          visitorInputName: "اكتب اسم الشخص الذي دخل الموقع...",
+          visitorSubmitBtn: "تسجيل",
+          visitorLogHeading: "قائمة من دخلوا الموقع:",
+          aiHeading: "مساعد الذكاء الاصطناعي",
+          aiSub: "يجيب عن أسئلة البحث والبرمجة والذكاء الاصطناعي",
+          aiQuestionInput: "اسأل مساعد الذكاء الاصطناعي...",
+          aiAskBtn: "اسأل",
+          aiWelcome: "مرحبًا بك في مساعد الذكاء الاصطناعي لعالم TheBest (الصف الثاني الثانوي نظام بكالوريا — البرمجة والذكاء الاصطناعي). اسألني عن قانون مور، تيارات التسرب، الحرارة، PUE، مقارنة 2010 بالخوادم الحديثة، أو GPU و TPU والمصادر.",
+          emailCardHeading: "التواصل مع الدشاش",
+          emailCardSub: "إرسال مباشر من أي جهاز (موبايل، تابلت، كمبيوتر، لابتوب) إلى:",
+          mailSenderName: "اسمك...",
+          mailSenderSubject: "عنوان الرسالة...",
+          mailSenderBody: "اكتب رسالتك إلى الدشاش...",
+          mailSendBtn: "إرسال عبر تطبيق البريد (Mailto)",
+          gmailWebLink: "فتح Gmail Web",
+          copyMailComposeBtn: "نسخ الرسالة كاملة",
+          closingPhrase: "أهلا بيك في عالم الدشاش",
+          closingSub: "الصف الثاني الثانوي نظام بكالوريا — مادة البرمجة والذكاء الاصطناعي • ليدر المجموعة ومصمم الموقع: عبد الرحمن سمير محمد (ELDASHASH)",
+          devPrefix: "الجهاز المكتشف:",
+          toastCopied: "تم نسخ البريد abdelrhmansamirmohammed@gmail.com!",
+          toastCopiedFull: "تم نسخ الرسالة المنسقة بالكامل!",
+          toastVisitorAdded: (n) => `تم تسجيل "${n}" في سجل الزوار!`
+        },
+        en: {
+          dir: "ltr",
+          splashGroupPill: "THEBEST Group • TheBest World",
+          splashSubjectPill: "Grade 2 Baccalaureate — Programming & AI",
+          splashHeroTitle: "WELCOME TO THEBESTWORLD",
+          splashResearchTitle: "Moore's Law and Server Power: Between Processor Efficiency and Growing Compute Demand",
+          splashLeaderTag: "Group Leader & Website Designer",
+          splashVisitorLabel: "Enter your name before entering (optional — Visitor Log):",
+          splashVisitorPlaceholder: "e.g. Visitor / Student / Teacher...",
+          enterWorldBtnText: "Enter TheBest World",
+          topVisitorLabel: "Visitors:",
+          audioOff: "Horror Sound: OFF",
+          audioOn: "Horror Sound: ON",
+          printPdfText: "Print PDF",
+          heroTrackBadge: "Grade 2 Secondary Baccalaureate — Programming & Artificial Intelligence",
+          mainWelcomeHeading: "WELCOME TO THEBESTWORLD",
+          mainResearchSubtitle: "Moore's Law and Server Power: Between Processor Efficiency and Growing Compute Demand",
+          mainPlatformDesc: "Interactive 6-page research platform covering all 5 student axes plus Page 6 Sources in a dark horror-violet aesthetic.",
+          copyLeaderEmailBtn: "Copy Email",
+          leaderRoleCaption: "Group Leader & Website Designer",
+          leaderNameText: "Abdelrahman Samir Mohammed",
+          leaderBioLine: "Leader of THEBEST Group & Designer of THEBESTWORLD — Direct Contact: abdelrhmansamirmohammed@gmail.com",
+          studentsCardHeading: "All 5 Students (Click any name to open their page)",
+          studentsCardHint: "Click to open page",
+          fiveStudentsFooterNote: "Group: THEBEST Group • 5 Students + Page 6 Sources",
+          openSourcesShortcutBtn: "Page 6 — Sources & References →",
+          schoolCardHeading: "School Cover Details",
+          lblGov: "Governorate:",
+          valGov: "Dakahlia Governorate",
+          lblDir: "Educational Directorate:",
+          valDir: "East Mansoura Directorate",
+          lblSchool: "School:",
+          valSchool: "Mahalla Damana Joint Secondary School",
+          lblSubject: "Subject:",
+          valSubject: "Programming & Artificial Intelligence",
+          lblGrade: "Grade & System:",
+          valGrade: "Grade 2 Secondary — Baccalaureate System",
+          lblClass: "Class:",
+          lblGroup: "Group:",
+          valGroup: "THEBEST Group",
+          coverWorldTag: "TheBest World",
+          returnSplashLabel: "Welcome Screen",
+          visitorsTitle: "Visitor Counter & Log",
+          visitorsSub: "Live counter and names of visitors who entered",
+          visitorCounterCaption: "Total Visitors",
+          visitorInputName: "Enter visitor name...",
+          visitorSubmitBtn: "Log",
+          visitorLogHeading: "Visitors Who Entered:",
+          aiHeading: "AI Research Assistant",
+          aiSub: "Answers questions on the research & curriculum",
+          aiQuestionInput: "Ask the AI assistant...",
+          aiAskBtn: "Ask",
+          aiWelcome: "Welcome to THEBESTWORLD AI Assistant (Grade 2 Baccalaureate — Programming & AI). Ask about Moore's Law, leakage currents, heat, PUE, 2010 vs. modern servers, or GPU/TPU.",
+          emailCardHeading: "Contact El-Dashash",
+          emailCardSub: "Direct sending from any device (Mobile, Tablet, PC, Laptop) to:",
+          mailSenderName: "Your name...",
+          mailSenderSubject: "Message subject...",
+          mailSenderBody: "Write your message to El-Dashash...",
+          mailSendBtn: "Send via Mail App (Mailto)",
+          gmailWebLink: "Open Gmail Web",
+          copyMailComposeBtn: "Copy Full Message",
+          closingPhrase: "Welcome to El-Dashash World",
+          closingSub: "Grade 2 Baccalaureate — Programming & AI • Group Leader & Designer: Abdelrahman Samir Mohammed (ELDASHASH)",
+          devPrefix: "Detected Device:",
+          toastCopied: "Copied abdelrhmansamirmohammed@gmail.com!",
+          toastCopiedFull: "Copied full formatted message!",
+          toastVisitorAdded: (n) => `"${n}" recorded in visitor log!`
+        },
+        fr: {
+          dir: "ltr",
+          splashGroupPill: "Groupe THEBEST • Monde TheBest",
+          splashSubjectPill: "2e Baccalauréat — Programmation & IA",
+          splashHeroTitle: "BIENVENUE DANS THEBESTWORLD",
+          splashResearchTitle: "Loi de Moore et énergie des serveurs : Entre efficacité des puces et demande croissante",
+          splashLeaderTag: "Leader du groupe & Concepteur du site",
+          splashVisitorLabel: "Entrez votre nom avant d'entrer (optionnel — Journal des visiteurs) :",
+          splashVisitorPlaceholder: "Ex. : Visiteur / Étudiant / Professeur...",
+          enterWorldBtnText: "Entrer dans TheBest World",
+          topVisitorLabel: "Visiteurs :",
+          audioOff: "Son Horreur : ARRÊT",
+          audioOn: "Son Horreur : ACTIF",
+          printPdfText: "Imprimer PDF",
+          heroTrackBadge: "2e Secondaire Baccalauréat — Programmation et Intelligence Artificielle",
+          mainWelcomeHeading: "BIENVENUE DANS THEBESTWORLD",
+          mainResearchSubtitle: "Loi de Moore et énergie des serveurs : Entre efficacité des puces et demande croissante",
+          mainPlatformDesc: "Plateforme interactive de 6 pages réunissant les 5 axes étudiants et la page 6 des sources.",
+          copyLeaderEmailBtn: "Copier E-mail",
+          leaderRoleCaption: "Leader du groupe & Concepteur du site",
+          leaderNameText: "Abdelrahman Samir Mohammed",
+          leaderBioLine: "Leader du groupe THEBEST & Concepteur de THEBESTWORLD — Contact : abdelrhmansamirmohammed@gmail.com",
+          studentsCardHeading: "Les 5 étudiants (Cliquez sur un nom pour ouvrir sa page)",
+          studentsCardHint: "Cliquer pour ouvrir",
+          fiveStudentsFooterNote: "Groupe : THEBEST • 5 Étudiants + Page 6 Sources",
+          openSourcesShortcutBtn: "Page 6 — Sources & Références →",
+          schoolCardHeading: "Informations scolaires",
+          lblGov: "Gouvernorat :",
+          valGov: "Gouvernorat de Dakahlia",
+          lblDir: "Direction :",
+          valDir: "Direction d'Est Mansourah",
+          lblSchool: "École :",
+          valSchool: "Lycée mixte de Mahalla Damana",
+          lblSubject: "Matière :",
+          valSubject: "Programmation et Intelligence Artificielle",
+          lblGrade: "Niveau & Système :",
+          valGrade: "2e Secondaire — Système Baccalauréat",
+          lblClass: "Classe :",
+          lblGroup: "Groupe :",
+          valGroup: "Groupe THEBEST",
+          coverWorldTag: "Monde TheBest",
+          returnSplashLabel: "Écran d'accueil",
+          visitorsTitle: "Compteur & Journal des visiteurs",
+          visitorsSub: "Compteur numérique et liste des personnes entrées",
+          visitorCounterCaption: "Total Visiteurs",
+          visitorInputName: "Nom du visiteur...",
+          visitorSubmitBtn: "Ajouter",
+          visitorLogHeading: "Visiteurs enregistrés :",
+          aiHeading: "Assistant IA du projet",
+          aiSub: "Répond aux questions sur le rapport et la matière",
+          aiQuestionInput: "Posez une question à l'IA...",
+          aiAskBtn: "Demander",
+          aiWelcome: "Bienvenue dans l'assistant IA de THEBESTWORLD (2e Baccalauréat — Programmation & IA). Posez vos questions sur la loi de Moore, fuites, chaleur, PUE, 2010 vs moderne ou GPU/TPU.",
+          emailCardHeading: "Contacter El-Dashash",
+          emailCardSub: "Envoi direct depuis tout appareil (Mobile, Tablette, PC, Laptop) vers :",
+          mailSenderName: "Votre nom...",
+          mailSenderSubject: "Sujet du message...",
+          mailSenderBody: "Écrivez votre message à El-Dashash...",
+          mailSendBtn: "Envoyer via Messagerie (Mailto)",
+          gmailWebLink: "Ouvrir Gmail Web",
+          copyMailComposeBtn: "Copier le message complet",
+          closingPhrase: "Bienvenue dans le monde d'El-Dashash",
+          closingSub: "2e Baccalauréat — Programmation & IA • Leader & Concepteur : Abdelrahman Samir Mohammed (ELDASHASH)",
+          devPrefix: "Appareil détecté :",
+          toastCopied: "Adresse abdelrhmansamirmohammed@gmail.com copiée !",
+          toastCopiedFull: "Message complet copié !",
+          toastVisitorAdded: (n) => `"${n}" ajouté au journal des visiteurs !`
+        },
+        de: {
+          dir: "ltr",
+          splashGroupPill: "THEBEST-Gruppe • TheBest-Welt",
+          splashSubjectPill: "Klasse 11 Baccalauréat — Programmierung & KI",
+          splashHeroTitle: "WILLKOMMEN IN THEBESTWORLD",
+          splashResearchTitle: "Mooresches Gesetz und Serverenergie: Zwischen Prozessoreffizienz und steigender Nachfrage",
+          splashLeaderTag: "Gruppenleiter & Website-Designer",
+          splashVisitorLabel: "Name vor dem Eintritt eingeben (optional — Besucherliste):",
+          splashVisitorPlaceholder: "z. B. Besucher / Schüler / Lehrkraft...",
+          enterWorldBtnText: "TheBest-Welt betreten",
+          topVisitorLabel: "Besucher:",
+          audioOff: "Horror-Sound: AUS",
+          audioOn: "Horror-Sound: AN",
+          printPdfText: "PDF drucken",
+          heroTrackBadge: "Klasse 11 Baccalauréat — Programmierung & Künstliche Intelligenz",
+          mainWelcomeHeading: "WILLKOMMEN IN THEBESTWORLD",
+          mainResearchSubtitle: "Mooresches Gesetz und Serverenergie: Zwischen Prozessoreffizienz und steigender Nachfrage",
+          mainPlatformDesc: "Interaktive 6-Seiten-Forschungsplattform mit 5 Schülerkapiteln und Seite 6 Quellen.",
+          copyLeaderEmailBtn: "E-Mail kopieren",
+          leaderRoleCaption: "Gruppenleiter & Website-Designer",
+          leaderNameText: "Abdelrahman Samir Mohammed",
+          leaderBioLine: "Leiter der THEBEST-Gruppe & Designer von THEBESTWORLD — Kontakt: abdelrhmansamirmohammed@gmail.com",
+          studentsCardHeading: "Alle 5 Schüler (Name anklicken, um die Seite zu öffnen)",
+          studentsCardHint: "Zum Öffnen klicken",
+          fiveStudentsFooterNote: "Gruppe: THEBEST • 5 Schüler + Seite 6 Quellen",
+          openSourcesShortcutBtn: "Seite 6 — Quellen & Referenzen →",
+          schoolCardHeading: "Schulische Deckblattdaten",
+          lblGov: "Gouvernement:",
+          valGov: "Gouvernement Dakahlia",
+          lblDir: "Bildungsdirektion:",
+          valDir: "Direktion Ost-Mansoura",
+          lblSchool: "Schule:",
+          valSchool: "Gemeinschafts-Sekundarschule Mahalla Damana",
+          lblSubject: "Fach:",
+          valSubject: "Programmierung & Künstliche Intelligenz",
+          lblGrade: "Klasse & System:",
+          valGrade: "Klasse 11 — Baccalauréat-System",
+          lblClass: "Klasse:",
+          lblGroup: "Gruppe:",
+          valGroup: "THEBEST-Gruppe",
+          coverWorldTag: "TheBest-Welt",
+          returnSplashLabel: "Startansicht",
+          visitorsTitle: "Besucherzähler & Liste",
+          visitorsSub: "Digitaler Zähler und Namen der Besucher",
+          visitorCounterCaption: "Besucher gesamt",
+          visitorInputName: "Besuchername...",
+          visitorSubmitBtn: "Eintragen",
+          visitorLogHeading: "Eingetragene Besucher:",
+          aiHeading: "KI-Forschungsassistent",
+          aiSub: "Beantwortet Fragen zu Forschung & Fach",
+          aiQuestionInput: "Frage an die KI...",
+          aiAskBtn: "Fragen",
+          aiWelcome: "Willkommen beim KI-Assistenten von THEBESTWORLD (Baccalauréat — Programmierung & KI). Fragen Sie zu Moore, Leckströmen, Wärme, PUE, 2010 vs. modern oder GPU/TPU.",
+          emailCardHeading: "Kontakt zu El-Dashash",
+          emailCardSub: "Direktversand von jedem Gerät (Smartphone, Tablet, PC, Laptop) an:",
+          mailSenderName: "Dein Name...",
+          mailSenderSubject: "Betreff...",
+          mailSenderBody: "Nachricht an El-Dashash schreiben...",
+          mailSendBtn: "Per E-Mail-App senden (Mailto)",
+          gmailWebLink: "Gmail Web öffnen",
+          copyMailComposeBtn: "Nachricht komplett kopieren",
+          closingPhrase: "Willkommen in der Welt von El-Dashash",
+          closingSub: "Baccalauréat — Programmierung & KI • Leiter & Designer: Abdelrahman Samir Mohammed (ELDASHASH)",
+          devPrefix: "Erkanntes Gerät:",
+          toastCopied: "abdelrhmansamirmohammed@gmail.com kopiert!",
+          toastCopiedFull: "Formatierte Nachricht kopiert!",
+          toastVisitorAdded: (n) => `"${n}" zur Besucherliste hinzugefügt!`
+        }
+      };
+
+      // =========================================================================
+      // 3. STATE, DEVICE DETECTION & STORAGE
+      // =========================================================================
+      const KEYS = {
+        lang: "thebest_ref_lang_v1",
+        page: "thebest_ref_page_v1",
+        count: "thebest_ref_count_v1",
+        log: "thebest_ref_log_v1"
+      };
+
+      function detectDevice() {
+        const ua = navigator.userAgent || "";
+        if (/tablet|ipad|playbook|silk/i.test(ua)) return "Tablet";
+        if (/mobi|android|iphone|ipod|windows phone/i.test(ua)) return "Mobile";
+        return "Computer / Laptop";
+      }
+
+      const detectedDevice = detectDevice();
+
+      const appState = {
+        lang: localStorage.getItem(KEYS.lang) || "ar",
+        activePage: Number(localStorage.getItem(KEYS.page)) || 1,
+        visitorCount: Number(localStorage.getItem(KEYS.count)) || 147,
+        visitorLog: [],
+        soundOn: false
+      };
+
+      try {
+        const parsed = JSON.parse(localStorage.getItem(KEYS.log) || "null");
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          appState.visitorLog = parsed;
+        } else {
+          appState.visitorLog = [
+            { name: "عبد الرحمن سمير محمد (ELDASHASH)", device: "Computer / Laptop", time: "Leader" },
+            { name: "عبد المجيد محمد عبد المجيد", device: "Computer / Laptop", time: "Page 2" },
+            { name: "إسلام أحمد عبد الغفار", device: "Mobile", time: "Page 3" },
+            { name: "عمر محمد إسماعيل", device: "Tablet", time: "Page 4" },
+            { name: "أحمد إيهاب", device: "Computer / Laptop", time: "Page 5" }
+          ];
+        }
+      } catch (_) {
+        appState.visitorLog = [{ name: "عبد الرحمن سمير محمد (ELDASHASH)", device: detectedDevice, time: "Now" }];
+      }
+
+      function persist() {
+        localStorage.setItem(KEYS.lang, appState.lang);
+        localStorage.setItem(KEYS.page, String(appState.activePage));
+        localStorage.setItem(KEYS.count, String(appState.visitorCount));
+        localStorage.setItem(KEYS.log, JSON.stringify(appState.visitorLog));
+      }
+
+      // =========================================================================
+      // 4. TOAST & HORROR AUDIO ENGINE
+      // =========================================================================
+      let toastTimer = null;
+      function notify(msg) {
+        const banner = document.getElementById("toast-banner");
+        const textEl = document.getElementById("toast-message");
+        textEl.textContent = msg;
+        banner.classList.remove("opacity-0", "pointer-events-none", "translate-y-3");
+        banner.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.add("opacity-0", "pointer-events-none", "translate-y-3");
+          banner.classList.remove("opacity-100", "translate-y-0");
+        }, 3000);
+      }
+
+      class HorrorSoundscape {
+        constructor() {
+          this.ctx = null;
+          this.oscA = null;
+          this.oscB = null;
+          this.gain = null;
+          this.timer = null;
+        }
+        start() {
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!this.ctx) this.ctx = new AC();
+            if (this.ctx.state === "suspended") this.ctx.resume();
+            this.stop();
+
+            this.gain = this.ctx.createGain();
+            this.gain.gain.setValueAtTime(0.075, this.ctx.currentTime);
+            this.gain.connect(this.ctx.destination);
+
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(185, this.ctx.currentTime);
+
+            this.oscA = this.ctx.createOscillator();
+            this.oscA.type = "sawtooth";
+            this.oscA.frequency.setValueAtTime(55, this.ctx.currentTime);
+
+            this.oscB = this.ctx.createOscillator();
+            this.oscB.type = "triangle";
+            this.oscB.frequency.setValueAtTime(58.27, this.ctx.currentTime);
+
+            this.oscA.connect(filter);
+            this.oscB.connect(filter);
+            filter.connect(this.gain);
+
+            this.oscA.start();
+            this.oscB.start();
+
+            this.timer = setInterval(() => {
+              if (!appState.soundOn || !this.ctx) return;
+              const now = this.ctx.currentTime;
+              const pulse = this.ctx.createOscillator();
+              const pulseGain = this.ctx.createGain();
+              pulse.type = "sine";
+              pulse.frequency.setValueAtTime(196, now);
+              pulse.frequency.exponentialRampToValueAtTime(98, now + 0.6);
+              pulseGain.gain.setValueAtTime(0.001, now);
+              pulseGain.gain.linearRampToValueAtTime(0.08, now + 0.05);
+              pulseGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
+              pulse.connect(pulseGain);
+              pulseGain.connect(this.ctx.destination);
+              pulse.start(now);
+              pulse.stop(now + 0.68);
+            }, 2800);
+          } catch (_) {}
+        }
+        stop() {
+          if (this.timer) {
+            clearInterval(this.timer);
+            this.timer = null;
+          }
+          try {
+            if (this.oscA) { this.oscA.stop(); this.oscA.disconnect(); this.oscA = null; }
+            if (this.oscB) { this.oscB.stop(); this.oscB.disconnect(); this.oscB = null; }
+          } catch (_) {}
+        }
+      }
+
+      const soundscape = new HorrorSoundscape();
+
+      // =========================================================================
+      // 5. RENDERING FUNCTIONS
+      // =========================================================================
+      function tr() {
+        return TRANSLATIONS[appState.lang] || TRANSLATIONS.ar;
+      }
+
+      function goToPage(pageNum, scrollToContent = false) {
+        if (pageNum < 1 || pageNum > 6) return;
+        appState.activePage = pageNum;
+        persist();
+        renderStudentButtons();
+        renderBottomTabs();
+        renderActivePage();
+
+        if (scrollToContent) {
+          const el = document.getElementById("active-page-section");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function renderStudentButtons() {
+        const t = tr();
+        const container = document.getElementById("five-students-buttons");
+        const firstFive = PAGES_DATA.slice(0, 5);
+
+        container.innerHTML = firstFive
+          .map((item) => {
+            const active = appState.activePage === item.page;
+            const axisTitle = appState.lang === "ar" ? item.axisLabelAr : item.axisLabelEn;
+            const studentName = appState.lang === "ar" ? item.studentAr : item.studentEn;
+
+            return `
+              <button
+                type="button"
+                data-page="${item.page}"
+                class="student-select-btn w-full text-start px-4 py-3 rounded-2xl border transition cursor-pointer flex items-center justify-between gap-2.5 ${
+                  active
+                    ? "bg-gradient-to-r from-purple-700/90 via-fuchsia-800/80 to-purple-900/90 border-fuchsia-300 text-white shadow-lg shadow-purple-950/80"
+                    : "bg-[#1a0b34]/85 hover:bg-[#261049] border-purple-500/35 text-purple-100"
+                }"
+              >
+                <div class="min-w-0">
+                  <div class="text-[11px] font-extrabold ${active ? "text-fuchsia-200" : "text-purple-300/85"}">${axisTitle}</div>
+                  <div class="text-xs sm:text-sm font-black truncate mt-0.5">${studentName}</div>
+                </div>
+                <span class="text-base font-black ${active ? "text-fuchsia-200" : "text-purple-400"} shrink-0">→</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        container.querySelectorAll(".student-select-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const p = Number(btn.dataset.page);
+            goToPage(p, true);
+          });
+        });
+      }
+
+      function renderBottomTabs() {
+        const t = tr();
+        const container = document.getElementById("six-page-tabs");
+
+        container.innerHTML = PAGES_DATA.map((item) => {
+          const active = appState.activePage === item.page;
+          const shortStudent =
+            appState.lang === "ar"
+              ? item.studentAr.split(" ").slice(0, 2).join(" ")
+              : item.studentEn.split(" ")[0];
+
+          const topLine =
+            item.page === 6
+              ? (appState.lang === "ar" ? "صفحة 6 — المراجع" : "Page 6 — Sources")
+              : (appState.lang === "ar" ? `صفحة ${item.page} — المحور ${item.page}` : `Page ${item.page} — Axis ${item.page}`);
+
+          const subLine =
+            item.page === 6
+              ? (appState.lang === "ar" ? "المصادر والمراجع" : "Sources & Refs")
+              : shortStudent;
+
+          return `
+            <button
+              type="button"
+              data-page="${item.page}"
+              class="bottom-page-btn px-3.5 py-2.5 rounded-2xl border text-start transition cursor-pointer shrink-0 ${
+                active
+                  ? "bg-gradient-to-r from-purple-700 to-fuchsia-700 border-fuchsia-300 text-white shadow-md shadow-purple-950/80"
+                  : "bg-[#150829]/90 hover:bg-[#230e42] border-purple-500/30 text-purple-200"
+              }"
+            >
+              <div class="text-[11px] font-extrabold ${active ? "text-fuchsia-100" : "text-purple-300/80"}">${topLine}</div>
+              <div class="text-xs sm:text-sm font-black mt-0.5 whitespace-nowrap">${subLine}</div>
+            </button>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".bottom-page-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            goToPage(Number(btn.dataset.page), false);
+          });
+        });
+      }
+
+      function renderActivePage() {
+        const container = document.getElementById("active-page-viewer");
+        const pageObj = PAGES_DATA.find((p) => p.page === appState.activePage) || PAGES_DATA[0];
+        const isAr = appState.lang === "ar";
+
+        const title = isAr ? pageObj.titleAr : pageObj.titleEn;
+        const lead = isAr ? pageObj.leadAr : pageObj.leadEn;
+        const badge = isAr ? pageObj.badgeAr : pageObj.badgeEn;
+        const authorOrLabel = isAr ? pageObj.studentAr : pageObj.studentEn;
+
+        let extraTablesOrSources = "";
+
+        // Page 4: Comparison table (2010 Xeon X5680 vs Modern AMD EPYC 9965)
+        if (pageObj.page === 4 && Array.isArray(pageObj.comparisonRows)) {
+          extraTablesOrSources += `
+            <div class="mt-6 overflow-x-auto rounded-2xl border border-purple-500/35 bg-black/55">
+              <table class="w-full text-start text-xs sm:text-sm">
+                <thead class="bg-purple-950/95 text-purple-100">
+                  <tr>
+                    <th class="p-3 border-b border-purple-500/30 font-extrabold">عنصر المقارنة</th>
+                    <th class="p-3 border-b border-purple-500/30 font-extrabold">خادم نموذجي عام 2010 (Xeon X5680)</th>
+                    <th class="p-3 border-b border-purple-500/30 font-extrabold">خادم حديث (مثال: AMD EPYC 9965)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-purple-500/20 text-purple-100">
+                  ${pageObj.comparisonRows
+                    .map(
+                      (r) => `
+                    <tr class="hover:bg-purple-900/20">
+                      <td class="p-3 font-extrabold text-fuchsia-300">${r.item}</td>
+                      <td class="p-3">${r.s2010}</td>
+                      <td class="p-3">${r.sMod}</td>
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        // Page 5: Accelerators table (CPU vs GPU vs TPU)
+        if (pageObj.page === 5 && Array.isArray(pageObj.accelRows)) {
+          extraTablesOrSources += `
+            <div class="mt-6 overflow-x-auto rounded-2xl border border-purple-500/35 bg-black/55">
+              <table class="w-full text-start text-xs sm:text-sm">
+                <thead class="bg-purple-950/95 text-purple-100">
+                  <tr>
+                    <th class="p-3 border-b border-purple-500/30 font-extrabold">نوع المعالج</th>
+                    <th class="p-3 border-b border-purple-500/30 font-extrabold">الاستخدام الأبرز</th>
+                    <th class="p-3 border-b border-purple-500/30 font-extrabold">نقطة القوة</th>
+                    <th class="p-3 border-b border-purple-500/30 font-extrabold">حدود الاستخدام</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-purple-500/20 text-purple-100">
+                  ${pageObj.accelRows
+                    .map(
+                      (r) => `
+                    <tr class="hover:bg-purple-900/20">
+                      <td class="p-3 mono-tech font-extrabold text-fuchsia-300">${r.type}</td>
+                      <td class="p-3">${r.prominent}</td>
+                      <td class="p-3">${r.strength}</td>
+                      <td class="p-3">${r.limits}</td>
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        // Page 6: References list
+        if (pageObj.page === 6 && Array.isArray(pageObj.sourcesList)) {
+          extraTablesOrSources += `
+            <div class="mt-6 space-y-3">
+              ${pageObj.sourcesList
+                .map(
+                  (src, idx) => `
+                <div class="p-4 rounded-2xl bg-black/60 border border-purple-500/30 flex items-start gap-3">
+                  <span class="mono-tech w-7 h-7 rounded-xl bg-purple-900/80 border border-fuchsia-400/40 text-fuchsia-300 text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                    ${idx + 1}
+                  </span>
+                  <p class="text-xs sm:text-sm text-purple-100 leading-relaxed break-words">${src}</p>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `;
+        }
+
+        const blocksHtml = Array.isArray(pageObj.blocks)
+          ? `
+            <div class="mt-6 space-y-4">
+              ${pageObj.blocks
+                .map(
+                  (b) => `
+                <article class="p-4 sm:p-5 rounded-2xl bg-black/55 border border-purple-500/25">
+                  <h4 class="text-sm sm:text-lg font-extrabold text-fuchsia-300 mb-2">
+                    ${isAr ? b.headingAr : b.headingEn}
+                  </h4>
+                  <p class="text-xs sm:text-base text-purple-100/95 leading-relaxed">
+                    ${b.textAr}
+                  </p>
+                </article>
+              `
+                )
+                .join("")}
+            </div>
+          `
+          : "";
+
+        const prevPage = pageObj.page > 1 ? pageObj.page - 1 : null;
+        const nextPage = pageObj.page < 6 ? pageObj.page + 1 : null;
+
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-purple-500/30">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3.5 py-1 rounded-full bg-purple-950 border border-fuchsia-400/45 text-fuchsia-300 text-xs font-black">
+                ${isAr ? `الصفحة ${pageObj.page} من 6` : `Page ${pageObj.page} of 6`}
+              </span>
+              <span class="text-xs sm:text-sm font-extrabold text-purple-200">${badge}</span>
+            </div>
+            <span class="text-xs sm:text-sm font-black text-white bg-purple-900/50 px-3 py-1 rounded-xl border border-purple-400/30">
+              ${authorOrLabel}
+            </span>
+          </div>
+
+          <h3 class="mt-5 text-xl sm:text-3xl font-black text-white leading-snug">${title}</h3>
+
+          <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-purple-950/80 to-black/65 border border-purple-400/35">
+            <p class="text-xs sm:text-base text-purple-100 leading-relaxed font-semibold">${lead}</p>
+          </div>
+
+          ${blocksHtml}
+          ${extraTablesOrSources}
+
+          <div class="no-print mt-8 pt-4 border-t border-purple-500/25 flex items-center justify-between gap-3">
+            ${
+              prevPage
+                ? `<button type="button" data-step="${prevPage}" class="pager-step-btn px-4 py-2.5 rounded-xl bg-purple-950/90 hover:bg-purple-800 border border-purple-400/40 text-white text-xs sm:text-sm font-extrabold cursor-pointer">← ${isAr ? `الصفحة ${prevPage}` : `Page ${prevPage}`}</button>`
+                : `<div></div>`
+            }
+            ${
+              nextPage
+                ? `<button type="button" data-step="${nextPage}" class="pager-step-btn px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-700 to-fuchsia-700 hover:from-purple-600 hover:to-fuchsia-600 border border-fuchsia-300/35 text-white text-xs sm:text-sm font-extrabold cursor-pointer">${isAr ? `الصفحة ${nextPage}` : `Page ${nextPage}`} →</button>`
+                : `<div></div>`
+            }
+          </div>
+        `;
+
+        container.querySelectorAll(".pager-step-btn").forEach((b) => {
+          b.addEventListener("click", () => goToPage(Number(b.dataset.step), true));
+        });
+      }
+
+      function renderVisitors() {
+        document.getElementById("top-visitor-count").textContent = String(appState.visitorCount);
+        document.getElementById("visitor-counter-big").textContent = String(appState.visitorCount).padStart(3, "0");
+        document.getElementById("visitor-log-badge").textContent = String(appState.visitorLog.length);
+
+        const ul = document.getElementById("visitor-log-ul");
+        ul.innerHTML = appState.visitorLog
+          .map(
+            (entry, idx) => `
+          <li class="p-2.5 rounded-xl bg-[#0c0518] border border-purple-500/25 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-extrabold text-purple-100 truncate">${idx + 1}. ${entry.name}</div>
+              <div class="text-[11px] text-purple-400">${entry.device}</div>
+            </div>
+            <span class="mono-tech text-[10px] px-2 py-0.5 rounded-md bg-purple-950 text-fuchsia-300 border border-purple-500/25 shrink-0">${entry.time}</span>
+          </li>
+        `
+          )
+          .join("");
+      }
+
+      function addVisitorEntry(rawName, rawDevice) {
+        const clean = (rawName || "").trim() || (appState.lang === "ar" ? "زائر عالم TheBest" : "TheBest Visitor");
+        const dev = !rawDevice || rawDevice === "Auto" ? detectedDevice : rawDevice;
+        const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+        appState.visitorCount += 1;
+        appState.visitorLog.unshift({ name: clean, device: dev, time: timeStr });
+        if (appState.visitorLog.length > 35) {
+          appState.visitorLog = appState.visitorLog.slice(0, 35);
+        }
+        persist();
+        renderVisitors();
+        notify(tr().toastVisitorAdded(clean));
+      }
+
+      // =========================================================================
+      // 6. AI ASSISTANT ENGINE
+      // =========================================================================
+      const PROMPTS = [
+        "قانون مور والطاقة",
+        "تيارات التسرب والحرارة",
+        "خادم 2010 vs EPYC 9965",
+        "GPU و TPU و PUE"
+      ];
+
+      function renderAiChips() {
+        const wrap = document.getElementById("ai-chips");
+        wrap.innerHTML = PROMPTS.map(
+          (p) => `
+          <button type="button" class="ai-prompt-chip px-2.5 py-1 rounded-lg bg-purple-950/90 hover:bg-purple-800 border border-purple-500/35 text-[11px] font-bold text-purple-200 transition cursor-pointer">
+            ${p}
+          </button>
+        `
+        ).join("");
+
+        wrap.querySelectorAll(".ai-prompt-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const q = btn.textContent;
+            addAiBubble("user", q);
+            setTimeout(() => addAiBubble("ai", replyToQuestion(q)), 160);
+          });
+        });
+      }
+
+      function addAiBubble(sender, text) {
+        const box = document.getElementById("ai-messages");
+        const div = document.createElement("div");
+        div.className =
+          sender === "ai"
+            ? "p-2.5 rounded-xl bg-purple-950/75 border border-fuchsia-500/30 text-purple-100 leading-relaxed"
+            : "p-2.5 rounded-xl bg-fuchsia-900/45 border border-purple-400/35 text-white font-bold";
+        div.innerHTML = `<div class="text-[10px] font-extrabold mb-0.5 ${sender === "ai" ? "text-fuchsia-300" : "text-purple-300"}">${sender === "ai" ? "THEBEST AI" : "You"}</div><div>${text}</div>`;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function replyToQuestion(q) {
+        const s = q.toLowerCase();
+        if (s.includes("مور") || s.includes("moore")) {
+          return "قانون مور (1965) يصف اتجاهًا تاريخيًا لزيادة كثافة الترانزستورات، وليس قانونًا فيزيائيًا يضمن تلقائيًا انخفاض إجمالي الطاقة في كل جيل؛ فتعقيد الشرائح أو زيادة عدد الخوادم قد يرفع الطاقة الإجمالية رغم تحسن كفاءة العملية الواحدة.";
+        }
+        if (s.includes("تسرب") || s.includes("حرارة") || s.includes("heat") || s.includes("leak")) {
+          return "تيار التسرب يمر عندما يصعب التحكم بالإلكترونات مع صغر القناة وترقق العزل حتى في وضع الإيقاف، فيرفع الطاقة الساكنة ويولّد حرارة. والحرارة بدورها تزيد التسرب في حلقة متبادلة وتزيد حمل التبريد في مراكز البيانات.";
+        }
+        if (s.includes("2010") || s.includes("epyc") || s.includes("xeon")) {
+          return "خادم 2010 بمعالجين Xeon X5680 يضم 12 نواة / 24 خيطًا وذاكرة DDR3 وTDP 130W لكل معالج (ونحو 383W في مثال جيل 5600 ثنائي المقبس)، بينما معالج AMD EPYC 9965 الحديث يضم 192 نواة / 384 خيطًا وذاكرة DDR5 حتى 6TB وTDP 500W؛ والمهم هو العمل المنجز لكل واط.";
+        }
+        if (s.includes("gpu") || s.includes("tpu") || s.includes("pue")) {
+          return "يدير CPU المهام العامة، بينما تتفوق GPU في الحوسبة المتوازية والرسوميات والذكاء الاصطناعي وتسرّع TPU عمليات الموترات للشبكات العصبية. ويقيس مؤشر PUE نسبة إجمالي طاقة مركز البيانات إلى طاقة معدات IT (وكلما اقترب من 1 قلّ هدر التبريد).";
+        }
+        return "هذا السؤال ضمن بحث (قانون مور وطاقة الخوادم — الصف الثاني الثانوي نظام بكالوريا — البرمجة والذكاء الاصطناعي). يمكنك فتح الصفحات من 1 إلى 6 لقراءة كل محور بالتفصيل.";
+      }
+
+      // =========================================================================
+      // 7. LANGUAGE APPLICATION & EVENT BINDINGS
+      // =========================================================================
+      function applyLang() {
+        const t = tr();
+        document.documentElement.lang = appState.lang;
+        document.documentElement.dir = t.dir;
+        document.body.dir = t.dir;
+
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          const isCurr = b.dataset.lang === appState.lang;
+          b.className = isCurr
+            ? "lang-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-purple-700 text-white shadow"
+            : "lang-btn px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer text-purple-300 hover:text-white";
+        });
+
+        const mapText = [
+          ["splash-group-pill", t.splashGroupPill],
+          ["splash-subject-pill", t.splashSubjectPill],
+          ["splash-hero-title", t.splashHeroTitle],
+          ["splash-research-title", t.splashResearchTitle],
+          ["splash-leader-tag", t.splashLeaderTag],
+          ["splash-visitor-label", t.splashVisitorLabel],
+          ["enter-world-btn-text", t.enterWorldBtnText],
+          ["top-visitor-label", t.topVisitorLabel],
+          ["audio-status-text", appState.soundOn ? t.audioOn : t.audioOff],
+          ["print-pdf-text", t.printPdfText],
+          ["hero-track-badge", t.heroTrackBadge],
+          ["main-welcome-heading", t.mainWelcomeHeading],
+          ["main-research-subtitle", t.mainResearchSubtitle],
+          ["main-platform-desc", t.mainPlatformDesc],
+          ["copy-leader-email-btn", t.copyLeaderEmailBtn],
+          ["leader-role-caption", t.leaderRoleCaption],
+          ["leader-name-text", t.leaderNameText],
+          ["leader-bio-line", t.leaderBioLine],
+          ["students-card-heading", t.studentsCardHeading],
+          ["students-card-hint", t.studentsCardHint],
+          ["five-students-footer-note", t.fiveStudentsFooterNote],
+          ["open-sources-shortcut-btn", t.openSourcesShortcutBtn],
+          ["school-card-heading", t.schoolCardHeading],
+          ["lbl-gov", t.lblGov],
+          ["val-gov", t.valGov],
+          ["lbl-dir", t.lblDir],
+          ["val-dir", t.valDir],
+          ["lbl-school", t.lblSchool],
+          ["val-school", t.valSchool],
+          ["lbl-subject", t.lblSubject],
+          ["val-subject", t.valSubject],
+          ["lbl-grade", t.lblGrade],
+          ["val-grade", t.valGrade],
+          ["lbl-class", t.lblClass],
+          ["lbl-group", t.lblGroup],
+          ["val-group", t.valGroup],
+          ["cover-world-tag", t.coverWorldTag],
+          ["return-splash-label", t.returnSplashLabel],
+          ["visitors-title", t.visitorsTitle],
+          ["visitors-sub", t.visitorsSub],
+          ["visitor-counter-caption", t.visitorCounterCaption],
+          ["visitor-submit-btn", t.visitorSubmitBtn],
+          ["visitor-log-heading", t.visitorLogHeading],
+          ["ai-heading", t.aiHeading],
+          ["ai-sub", t.aiSub],
+          ["ai-ask-btn", t.aiAskBtn],
+          ["email-card-heading", t.emailCardHeading],
+          ["email-card-sub", t.emailCardSub],
+          ["mail-send-btn", t.mailSendBtn],
+          ["gmail-web-link", t.gmailWebLink],
+          ["copy-mail-compose-btn", t.copyMailComposeBtn],
+          ["closing-phrase", t.closingPhrase],
+          ["closing-sub", t.closingSub],
+          ["detected-device-line", `${t.devPrefix} ${detectedDevice}`]
+        ];
+
+        mapText.forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        });
+
+        document.getElementById("splash-visitor-name").placeholder = t.splashVisitorPlaceholder;
+        document.getElementById("visitor-input-name").placeholder = t.visitorInputName;
+        document.getElementById("ai-question-input").placeholder = t.aiQuestionInput;
+        document.getElementById("mail-sender-name").placeholder = t.mailSenderName;
+        document.getElementById("mail-sender-subject").placeholder = t.mailSenderSubject;
+        document.getElementById("mail-sender-body").placeholder = t.mailSenderBody;
+
+        renderStudentButtons();
+        renderBottomTabs();
+        renderActivePage();
+        renderAiChips();
+      }
+
+      function copyTextSafe(str) {
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "absolute";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      function init() {
+        const splash = document.getElementById("splash-screen");
+        document.getElementById("enter-world-btn").addEventListener("click", () => {
+          const vName = document.getElementById("splash-visitor-name").value.trim();
+          addVisitorEntry(vName || (appState.lang === "ar" ? "زائر عالم TheBest" : "TheBest Visitor"), "Auto");
+          splash.classList.add("is-hidden");
+        });
+
+        document.getElementById("return-splash-btn").addEventListener("click", () => {
+          splash.classList.remove("is-hidden");
+        });
+
+        document.getElementById("jump-visitors-btn").addEventListener("click", () => {
+          const sec = document.getElementById("visitors-section");
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        document.getElementById("open-sources-shortcut-btn").addEventListener("click", () => {
+          goToPage(6, true);
+        });
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            appState.lang = btn.dataset.lang;
+            persist();
+            applyLang();
+          });
+        });
+
+        document.getElementById("toggle-horror-audio-btn").addEventListener("click", () => {
+          appState.soundOn = !appState.soundOn;
+          if (appState.soundOn) soundscape.start();
+          else soundscape.stop();
+          document.getElementById("audio-status-text").textContent = appState.soundOn ? tr().audioOn : tr().audioOff;
+        });
+
+        document.getElementById("print-pdf-btn").addEventListener("click", () => {
+          window.print();
+        });
+
+        document.getElementById("copy-leader-email-btn").addEventListener("click", () => {
+          copyTextSafe("abdelrhmansamirmohammed@gmail.com");
+          notify(tr().toastCopied);
+        });
+
+        document.getElementById("visitor-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nInp = document.getElementById("visitor-input-name");
+          const dSel = document.getElementById("visitor-input-device");
+          addVisitorEntry(nInp.value, dSel.value);
+          nInp.value = "";
+        });
+
+        addAiBubble("ai", tr().aiWelcome);
+        document.getElementById("ai-chat-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const inp = document.getElementById("ai-question-input");
+          const q = inp.value.trim();
+          if (!q) return;
+          addAiBubble("user", q);
+          inp.value = "";
+          setTimeout(() => addAiBubble("ai", replyToQuestion(q)), 160);
+        });
+
+        const mailForm = document.getElementById("dashash-mail-form");
+        const targetAddr = "abdelrhmansamirmohammed@gmail.com";
+
+        mailForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const sender = document.getElementById("mail-sender-name").value.trim();
+          const subj = document.getElementById("mail-sender-subject").value.trim();
+          const body = document.getElementById("mail-sender-body").value.trim();
+          const fullSubj = `[THEBESTWORLD - ${detectedDevice}] ${subj} (${sender})`;
+          const fullBody = `المرسل: ${sender}\nالجهاز: ${detectedDevice}\nالصف الثاني الثانوي نظام بكالوريا — البرمجة والذكاء الاصطناعي\n\n${body}`;
+          window.location.href = `mailto:${encodeURIComponent(targetAddr)}?subject=${encodeURIComponent(fullSubj)}&body=${encodeURIComponent(fullBody)}`;
+          notify(`جاري فتح البريد لإرسال رسالتك إلى ${targetAddr}`);
+        });
+
+        document.getElementById("copy-mail-compose-btn").addEventListener("click", () => {
+          const sender = document.getElementById("mail-sender-name").value.trim() || "Visitor";
+          const subj = document.getElementById("mail-sender-subject").value.trim() || "THEBESTWORLD Message";
+          const body = document.getElementById("mail-sender-body").value.trim();
+          copyTextSafe(`To: ${targetAddr}\nFrom: ${sender} (${detectedDevice})\nSubject: ${subj}\n\n${body}`);
+          notify(tr().toastCopiedFull);
+        });
+
+        renderVisitors();
+        applyLang();
+      }
+
+      window.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
